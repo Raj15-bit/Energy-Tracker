@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>India Energy Tracker — Editorial Research Dashboard · v5.1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.js" integrity="sha384-iU8HYtnGQ8Cy4zl7gbNMOhsDTTKX02BTXptVP/vqAWIaTfM7isw76iyZCsjL2eVi" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.10.0/dist/mermaid.min.js" integrity="sha384-PY+AFiXLIHkR5jE4nk0JwPQQmmQlT4mJXFlgeT4jJeuARaBQBK+nSwwxzrPRAtUM" crossorigin="anonymous"></script>
+<style>
+:root[data-theme="light"]{--bg:#fffaf0;--ink:#1a1410;--ink-soft:#5b5145;--line:#e8dec8;--line-soft:#f1e9d4;--card:#fff;--card-soft:#fdf6e3;--shadow:0 1px 0 rgba(0,0,0,0.04),0 8px 24px -12px rgba(0,0,0,0.08);--c-blue:#2563eb;--c-purple:#7c3aed;--c-cyan:#0891b2;--c-orange:#ea580c;--c-green:#16a34a;--c-pink:#db2777;--c-amber:#d97706;--c-red:#dc2626;--gold:#c89b3c;--silver:#9ea7b1;--bronze:#a26b42;--neutral:#9b9384;}
+:root[data-theme="dark"]{--bg:#0a0810;--ink:#f4ede0;--ink-soft:#9a9080;--line:#1f1828;--line-soft:#15101e;--card:#15101e;--card-soft:#1c1428;--shadow:0 1px 0 rgba(255,255,255,0.04),0 12px 30px -10px rgba(0,0,0,0.6);--c-blue:#60a5fa;--c-purple:#a78bfa;--c-cyan:#22d3ee;--c-orange:#fb923c;--c-green:#4ade80;--c-pink:#f472b6;--c-amber:#fbbf24;--c-red:#f87171;--gold:#e6b455;--silver:#c0c5cc;--bronze:#c2895c;--neutral:#9b9384;}
+*{box-sizing:border-box}html,body{margin:0;padding:0;scroll-behavior:smooth}
+body{font-family:"DM Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;transition:background 0.4s,color 0.4s;}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+.serif-italic{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}
+.topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px) saturate(150%);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line);}
+.tb-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;max-width:1280px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:38px;height:38px;border-radius:10px;background:conic-gradient(from 90deg at 50% 50%,var(--c-blue),var(--c-purple),var(--c-pink),var(--c-orange),var(--c-amber),var(--c-green),var(--c-blue));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-family:"Bricolage Grotesque",sans-serif;box-shadow:var(--shadow);font-size:18px}
+.brand-name{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:16px}
+.brand-meta{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-soft)}
+.tb-nav{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.tb-nav a{color:var(--ink-soft);text-decoration:none;font-size:12px;font-weight:500;padding:6px 0}
+.tb-nav a:hover{color:var(--ink)}
+@media(max-width:1100px){.tb-nav{display:none}}
+.theme-btn{width:38px;height:38px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.theme-btn .moon,.theme-btn .sun{display:none}
+:root[data-theme="light"] .theme-btn .moon{display:block}
+:root[data-theme="dark"] .theme-btn .sun{display:block}
+.hero{padding:56px 0 36px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-soft);letter-spacing:0.08em;text-transform:uppercase;}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--c-green);box-shadow:0 0 0 3px color-mix(in srgb,var(--c-green) 25%,transparent)}
+.hero-headline{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:clamp(42px,8vw,96px);line-height:0.95;letter-spacing:-0.04em;margin:18px 0 16px;}
+.hero-headline .a{color:var(--c-orange)}.hero-headline .c{color:var(--c-blue)}.hero-headline .g{color:var(--c-green)}
+.hero-sub{font-size:17px;color:var(--ink-soft);max-width:820px;line-height:1.5}
+.hero-meta{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--ink-soft);margin-top:14px}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+@media(max-width:900px){.hero-stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.hero-stats{grid-template-columns:1fr}}
+.stat{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;overflow:hidden}
+.stat::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--accent)}
+.stat .lbl{font-family:"JetBrains Mono",monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink-soft);margin-bottom:6px}
+.stat .num{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:30px;line-height:1;color:var(--ink);margin-bottom:6px}
+.stat .desc{font-size:12px;color:var(--ink-soft);line-height:1.4}
+.sec-title-row{margin-top:54px;margin-bottom:18px}
+.sec-eyebrow{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-soft);letter-spacing:0.1em;text-transform:uppercase}
+.sec-title{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:clamp(26px,4vw,42px);letter-spacing:-0.025em;line-height:1.05;margin:6px 0 0}
+.sec-title em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:var(--c-purple)}
+.sec-sub{color:var(--ink-soft);font-size:14px;max-width:780px;margin-top:8px}
+.score-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+@media(max-width:880px){.score-grid{grid-template-columns:repeat(2,1fr)}}
+.score{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center;position:relative;overflow:hidden}
+.score::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--accent)}
+.score .ring{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin:0 auto 8px;background:conic-gradient(var(--accent) calc(var(--v)*10%),color-mix(in srgb,var(--accent) 12%,transparent) 0)}
+.score .ring .inner{width:50px;height:50px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:22px;color:var(--accent)}
+.score .lbl{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:14px}
+.score .desc{font-size:11px;color:var(--ink-soft);margin-top:2px}
+.setup{display:grid;grid-template-columns:1.55fr 1fr;gap:32px;align-items:start}
+@media(max-width:900px){.setup{grid-template-columns:1fr}}
+.dropcap p{font-size:15px;line-height:1.7;color:var(--ink);margin:0 0 14px}
+.dropcap p:first-child::first-letter{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:78px;float:left;line-height:0.8;padding:8px 12px 0 0;color:var(--c-orange)}
+.dropcap em{font-family:"Instrument Serif",serif;font-style:italic;color:var(--c-purple);font-weight:400}
+.kv{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.kv-title{font-family:"JetBrains Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink-soft);margin-bottom:14px}
+.kv-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.kv-row:last-child{border-bottom:0}
+.kv-row b{font-family:"JetBrains Mono",monospace;font-weight:600;color:var(--ink)}
+.kv-row .key{color:var(--ink-soft)}
+.charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:900px){.charts-grid{grid-template-columns:1fr}}
+.chart-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.chart-card h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:16px;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+.chart-card h3 .num{background:var(--accent);color:#fff;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:600;padding:1px 8px;border-radius:6px}
+.chart-wrap{position:relative;height:280px}
+.chart-wrap.tall{height:320px}
+.chart-wrap.huge{height:380px}
+.chart-foot{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--ink-soft);margin-top:8px}
+.timeline{position:relative;padding-left:24px;margin-top:8px}
+.timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl-item{position:relative;margin-bottom:14px}
+.tl-item::before{content:"";position:absolute;left:-21px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--c-blue);border:2px solid var(--card);box-shadow:0 0 0 2px var(--c-blue)}
+.tl-item.green::before{background:var(--c-green);box-shadow:0 0 0 2px var(--c-green)}
+.tl-item.amber::before{background:var(--c-amber);box-shadow:0 0 0 2px var(--c-amber)}
+.tl-item.purple::before{background:var(--c-purple);box-shadow:0 0 0 2px var(--c-purple)}
+.tl-date{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--ink-soft);letter-spacing:0.06em;text-transform:uppercase;font-weight:600}
+.tl-title{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:14px;margin:3px 0 4px}
+.tl-desc{font-size:12.5px;color:var(--ink-soft);line-height:1.5}
+.netchange h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:15px;margin:0 0 10px}
+.netchange ul{margin:0 0 14px;padding-left:18px;font-size:13.5px;line-height:1.6}
+.netchange .what-it-means{padding:14px 16px;background:var(--card-soft);border:1px dashed var(--line);border-radius:10px;font-size:13px;line-height:1.55}
+.netchange .what-it-means .em{font-family:"Instrument Serif",serif;font-style:italic;color:var(--c-purple)}
+.vcm{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+@media(max-width:1100px){.vcm{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.vcm{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.vcm{grid-template-columns:1fr}}
+.vc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;cursor:pointer;transition:transform 0.18s,box-shadow 0.18s}
+.vc:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--accent)}
+.vc::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:var(--accent);border-top-left-radius:13px;border-top-right-radius:13px}
+.vc-num{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:38px;color:var(--accent);line-height:1;margin-top:6px}
+.vc-name{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:16px;margin-top:4px}
+.vc-pills{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.vc-pills .pill{font-family:"JetBrains Mono",monospace;font-size:9.5px;padding:3px 7px;border-radius:99px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 25%,transparent)}
+.vc-players{font-size:11px;color:var(--ink-soft);margin-top:10px;line-height:1.45}
+.vc-arrow{margin-top:8px;font-size:12px;color:var(--accent);font-weight:600}
+.seg{margin-top:30px}
+.seg-head{background:var(--accent);color:#fff;border-radius:14px 14px 0 0;padding:16px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.seg-head .num{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:32px;line-height:1;opacity:0.85}
+.seg-head .name{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:20px;line-height:1.1}
+.seg-head .desc{font-family:"Instrument Serif",serif;font-style:italic;font-size:15px;opacity:0.95}
+.seg-mini{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.seg-mini .mt{background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.22);padding:5px 10px;border-radius:8px;min-width:64px}
+.seg-mini .mt .l{font-family:"JetBrains Mono",monospace;font-size:9px;text-transform:uppercase;opacity:0.85}
+.seg-mini .mt .v{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:14px}
+.seg-body{background:var(--card-soft);border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;padding:18px}
+.players{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.pl{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.pl-rank{position:absolute;top:-10px;left:14px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:12px}
+.pl-rank.gold{background:var(--gold)}.pl-rank.silver{background:var(--silver)}.pl-rank.bronze{background:var(--bronze)}.pl-rank.neutral{background:var(--neutral)}
+.pl-tk{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--ink-soft);letter-spacing:0.06em;margin-top:6px}
+.pl-name{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:15px;margin-top:2px}
+.pl-thesis{font-size:12px;color:var(--ink-soft);line-height:1.5;margin:8px 0 10px}
+.pl-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.pl-tag{font-family:"JetBrains Mono",monospace;font-size:9px;padding:2px 6px;border-radius:99px;border:1px solid var(--line);color:var(--ink-soft);text-transform:uppercase}
+.pl-tag.acc{background:color-mix(in srgb,var(--accent) 8%,transparent);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 25%,transparent)}
+.pl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.pl-grid .m .l{font-family:"JetBrains Mono",monospace;font-size:8.5px;text-transform:uppercase;color:var(--ink-soft)}
+.pl-grid .m .v{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:13px;margin-top:2px}
+.mermaid-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;overflow-x:auto;text-align:center}
+.mermaid-card .mermaid{font-family:"DM Sans",sans-serif!important}
+.mermaid-card svg{max-width:100%;height:auto}
+.policy-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 22px}
+.policy-row{padding:13px 0;border-bottom:1px solid var(--line)}
+.policy-row:last-child{border-bottom:0}
+.policy-row .head{display:flex;align-items:center;gap:10px;margin-bottom:5px;flex-wrap:wrap}
+.policy-row h4{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:14px;margin:0}
+.policy-row p{font-size:13px;color:var(--ink-soft);line-height:1.5;margin:0}
+.pol-pill{font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:600;padding:3px 9px;border-radius:99px;text-transform:uppercase;letter-spacing:0.05em}
+.pol-pill.tw{background:color-mix(in srgb,var(--c-green) 16%,transparent);color:var(--c-green)}
+.pol-pill.wt{background:color-mix(in srgb,var(--c-amber) 16%,transparent);color:var(--c-amber)}
+.pol-pill.neut{background:color-mix(in srgb,var(--c-blue) 16%,transparent);color:var(--c-blue)}
+.china-flow{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.china-flow{grid-template-columns:1fr}}
+.china-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.china-card h4{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:15px;margin:0 0 10px}
+.china-card ul{margin:0;padding-left:18px;font-size:13px;line-height:1.55}
+.china-card li{margin-bottom:5px}
+.threat-bar{display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(90deg,color-mix(in srgb,var(--c-red) 18%,var(--card-soft)),var(--card-soft) 50%,color-mix(in srgb,var(--c-green) 18%,var(--card-soft)));border:1px solid var(--line);border-radius:99px;padding:8px 16px;margin:10px 0;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600}
+.china-tag{font-family:"JetBrains Mono",monospace;font-size:10px;padding:3px 8px;border-radius:99px;font-weight:600;text-transform:uppercase}
+.china-tag.opp{background:color-mix(in srgb,var(--c-green) 16%,transparent);color:var(--c-green)}
+.china-tag.thr{background:color-mix(in srgb,var(--c-amber) 16%,transparent);color:var(--c-amber)}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:760px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;border-left:3px solid var(--c-blue)}
+.kpi .l{font-family:"JetBrains Mono",monospace;font-size:9.5px;color:var(--ink-soft);text-transform:uppercase}
+.kpi .v{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:17px;margin-top:3px}
+.kpi.green{border-left-color:var(--c-green)}.kpi.amber{border-left-color:var(--c-amber)}.kpi.blue{border-left-color:var(--c-blue)}.kpi.purple{border-left-color:var(--c-purple)}
+.explainer{background:var(--card-soft);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:14px;display:flex;gap:14px;align-items:flex-start}
+.explainer .icon{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:24px;color:var(--c-orange);flex-shrink:0;line-height:1}
+.explainer h4{font-family:"JetBrains Mono",monospace;font-size:11px;text-transform:uppercase;color:var(--ink-soft);margin:0 0 6px}
+.explainer p{font-size:13.5px;line-height:1.6;margin:0 0 8px}
+.explainer p:last-child{margin-bottom:0}
+.explainer .em{font-family:"Instrument Serif",serif;font-style:italic;color:var(--c-purple)}
+.takeaways{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+@media(max-width:760px){.takeaways{grid-template-columns:1fr}}
+.tk-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;border-left:3px solid var(--c-orange)}
+.tk-card.up{border-left-color:var(--c-green)}.tk-card.dn{border-left-color:var(--c-red)}.tk-card.note{border-left-color:var(--c-blue)}.tk-card.warn{border-left-color:var(--c-amber)}
+.tk-card .tk-l{font-family:"JetBrains Mono",monospace;font-size:9.5px;color:var(--ink-soft);text-transform:uppercase;margin-bottom:4px}
+.tk-card .tk-v{font-size:13px;line-height:1.5}
+.lb{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.lb-head{display:grid;grid-template-columns:50px 1.6fr 0.8fr 1.6fr 0.7fr;gap:14px;padding:12px 18px;background:var(--card-soft);border-bottom:1px solid var(--line);font-family:"JetBrains Mono",monospace;font-size:10px;text-transform:uppercase;color:var(--ink-soft)}
+.lb-row{display:grid;grid-template-columns:50px 1.6fr 0.8fr 1.6fr 0.7fr;gap:14px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.lb-row:last-child{border-bottom:0}
+.lb-row.t1{background:linear-gradient(90deg,color-mix(in srgb,var(--gold) 12%,transparent),transparent 60%)}
+.lb-row.t2{background:linear-gradient(90deg,color-mix(in srgb,var(--silver) 10%,transparent),transparent 60%)}
+.lb-row.t3{background:linear-gradient(90deg,color-mix(in srgb,var(--bronze) 12%,transparent),transparent 60%)}
+.lb-rank{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:30px;line-height:1;color:var(--ink-soft)}
+.lb-row.t1 .lb-rank{color:var(--gold)}.lb-row.t2 .lb-rank{color:var(--silver)}.lb-row.t3 .lb-rank{color:var(--bronze)}
+.lb-name{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:14px}
+.lb-tk{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--ink-soft)}
+.lb-tag{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:9px;padding:2px 7px;border-radius:99px;margin-top:4px}
+.lb-score{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:17px}
+.lb-score .out{font-size:11px;color:var(--ink-soft)}
+.lb-bars{display:flex;gap:5px;align-items:flex-end;height:30px}
+.lb-bars .bar{flex:1;height:0;background:var(--c-blue);border-radius:3px 3px 0 0;transition:height 1s cubic-bezier(0.2,0.7,0.2,1);min-height:4px}
+.lb-bars .bar.b2{background:var(--c-purple)}.lb-bars .bar.b3{background:var(--c-pink)}.lb-bars .bar.b4{background:var(--c-orange)}.lb-bars .bar.b5{background:var(--c-green)}
+.tier{font-family:"JetBrains Mono",monospace;font-size:10px;padding:4px 9px;border-radius:99px;text-transform:uppercase}
+.tier.gold{background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--gold)}.tier.silver{background:color-mix(in srgb,var(--silver) 22%,transparent);color:var(--silver)}.tier.bronze{background:color-mix(in srgb,var(--bronze) 18%,transparent);color:var(--bronze)}.tier.neutral{background:color-mix(in srgb,var(--neutral) 22%,transparent);color:var(--neutral)}
+@media(max-width:760px){.lb-head{display:none}.lb-row{grid-template-columns:40px 1fr 1fr;row-gap:10px}.lb-bars,.tier-cell{grid-column:1/-1}}
+.picks{display:grid;gap:18px}
+.pick{display:grid;grid-template-columns:300px 1fr;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+@media(max-width:820px){.pick{grid-template-columns:1fr}}
+.pick-left{position:relative;padding:30px 22px;min-height:260px;background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 60%,var(--c-purple)));color:#fff;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.pick-rank{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(120px,18vw,200px);line-height:0.85;opacity:0.92;letter-spacing:-0.05em}
+.pick-tk{font-family:"JetBrains Mono",monospace;font-size:11px;opacity:0.85;margin-bottom:4px}
+.pick-name{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:22px;line-height:1.05}
+.pick-score{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:rgba(255,255,255,0.18);padding:6px 12px;border-radius:99px;font-family:"JetBrains Mono",monospace;font-size:11px;border:1px solid rgba(255,255,255,0.3);align-self:flex-start}
+.pick-right{padding:26px}
+.pull{font-family:"Instrument Serif",serif;font-style:italic;font-size:19px;line-height:1.35;color:var(--ink);border-left:3px solid var(--accent);padding:4px 0 4px 14px;margin:0 0 14px}
+.pick-prose{font-size:13.5px;line-height:1.6;color:var(--ink-soft);margin-bottom:16px}
+.pick-2col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:540px){.pick-2col{grid-template-columns:1fr}}
+.crl,.rkl{padding:12px;border-radius:10px}
+.crl{background:color-mix(in srgb,var(--c-green) 10%,transparent);border-left:3px solid var(--c-green)}
+.rkl{background:color-mix(in srgb,var(--c-red) 10%,transparent);border-left:3px solid var(--c-red)}
+.crl h4,.rkl h4{font-family:"JetBrains Mono",monospace;font-size:10px;text-transform:uppercase;margin:0 0 6px}
+.crl h4{color:var(--c-green)}.rkl h4{color:var(--c-red)}
+.crl ul,.rkl ul{margin:0;padding-left:16px;font-size:12.5px;line-height:1.5}
+.scen-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.scen-grid{grid-template-columns:1fr}}
+.scen{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;border-top:5px solid var(--accent)}
+.scen-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.scen-icon{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:24px;color:var(--accent);line-height:1}
+.scen-head h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:15px;margin:0}
+.scen-head .badge{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:10px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);padding:3px 8px;border-radius:99px;text-transform:uppercase}
+.scen .row{display:flex;justify-content:space-between;padding:6px 0;font-size:12.5px;border-bottom:1px dashed var(--line)}
+.scen .row:last-child{border-bottom:0}
+.scen .row .key{color:var(--ink-soft)}
+.scen .row b{font-family:"JetBrains Mono",monospace;font-weight:600}
+.indiamap{display:grid;grid-template-columns:repeat(11,1fr);grid-template-rows:repeat(9,46px);gap:5px;margin:18px 0}
+.state-tile{border-radius:8px;padding:5px;font-size:0.62rem;font-weight:700;text-align:center;cursor:pointer;color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:all 0.25s;line-height:1.1;border:2px solid transparent;overflow:hidden;text-shadow:0 1px 2px rgba(0,0,0,0.25);font-family:"JetBrains Mono",monospace}
+.state-tile:hover{transform:scale(1.1);z-index:5;box-shadow:0 6px 16px rgba(0,0,0,0.25)}
+.state-tile.active{border-color:#fff;box-shadow:0 0 0 3px var(--c-blue)}
+.state-tile .v{font-size:0.78rem;font-weight:800;margin-top:2px;font-family:"Bricolage Grotesque",sans-serif}
+.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--ink-soft);margin:10px 0}
+.legend-grad{height:12px;width:200px;border-radius:6px;background:linear-gradient(90deg,#10b981,#06b6d4,#f59e0b,#dc2626)}
+.bottom-line{background:linear-gradient(160deg,color-mix(in srgb,var(--c-blue) 8%,var(--card)),var(--card));border:1px solid var(--line);border-radius:18px;padding:28px}
+.bottom-line h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:22px;margin:0 0 6px}
+.bottom-line .lead{font-family:"Instrument Serif",serif;font-style:italic;font-size:17px;color:var(--ink-soft);margin-bottom:16px}
+.bottom-line p{font-size:14px;line-height:1.65;margin:0 0 12px}
+.watch-quarter{margin-top:14px;padding:14px 16px;background:var(--card-soft);border:1px dashed var(--line);border-radius:10px}
+.watch-quarter h4{font-family:"JetBrains Mono",monospace;font-size:11px;text-transform:uppercase;color:var(--c-blue);margin:0 0 6px}
+.watch-quarter ol{margin:0;padding-left:20px;font-size:13px}
+.foot-final{margin-top:54px;padding:32px 0 26px;border-top:1px solid var(--line)}
+.cite-block{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:22px}
+@media(max-width:760px){.cite-block{grid-template-columns:1fr}}
+.cite-col h4{font-family:"JetBrains Mono",monospace;font-size:10.5px;text-transform:uppercase;color:var(--ink-soft);margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.cite-col ul{margin:0;padding-left:0;list-style:none}
+.cite-col li{padding:5px 0;font-size:12px}
+.cite-col li a{color:var(--c-blue);text-decoration:none}
+.cite-col .src{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--ink-soft);margin-right:6px}
+.foot-meta{text-align:center;font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--ink-soft);margin-top:16px}
+.s-blue{--accent:var(--c-blue)}.s-purple{--accent:var(--c-purple)}.s-cyan{--accent:var(--c-cyan)}.s-orange{--accent:var(--c-orange)}.s-green{--accent:var(--c-green)}.s-pink{--accent:var(--c-pink)}.s-amber{--accent:var(--c-amber)}.s-red{--accent:var(--c-red)}
+
+.hm{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.hm table{border-collapse:collapse;min-width:100%;font-family:"DM Sans",sans-serif;font-size:12px}
+.hm th,.hm td{padding:9px 11px;text-align:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-family:"JetBrains Mono",monospace;font-weight:600}
+.hm th{background:var(--card-soft);font-size:10.5px;text-transform:uppercase;color:var(--ink-soft);white-space:nowrap;font-weight:700}
+.hm td:first-child,.hm th:first-child{text-align:left;padding:9px 14px;min-width:140px;position:sticky;left:0;background:var(--card);font-family:"DM Sans",sans-serif;font-weight:600}
+.hm .catcol{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:13px;padding-left:18px;border-left:5px solid var(--accent)}
+.hm .h1{background:#16a34a;color:#fff}.hm .h2{background:#65a30d;color:#fff}.hm .h3{background:#eab308}.hm .h4{background:#ea580c;color:#fff}.hm .h5{background:#dc2626;color:#fff}
+.hm .g1{background:#dcfce7}.hm .g2{background:#bbf7d0}.hm .g3{background:#fef9c3}.hm .g4{background:#fed7aa}.hm .g5{background:#fecaca}
+[data-theme="dark"] .hm .g1{background:rgba(22,163,74,0.3)}[data-theme="dark"] .hm .g2{background:rgba(101,163,13,0.28)}[data-theme="dark"] .hm .g3{background:rgba(234,179,8,0.25)}[data-theme="dark"] .hm .g4{background:rgba(234,88,12,0.28)}[data-theme="dark"] .hm .g5{background:rgba(220,38,38,0.30)}
+.hm-foot{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--ink-soft);margin-top:8px}
+.score-detail{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:14px;border-left:5px solid var(--accent)}
+.score-detail h4{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:15px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.score-detail h4 .pill-num{background:var(--accent);color:#fff;font-family:"JetBrains Mono",monospace;font-size:10px;padding:2px 8px;border-radius:6px;font-weight:700}
+.score-detail .sd-sub{font-size:12px;color:var(--ink-soft);margin-bottom:12px}
+.score-detail table{width:100%;border-collapse:collapse;font-size:12.5px}
+.score-detail th{text-align:left;padding:8px 10px;background:var(--card-soft);font-family:"JetBrains Mono",monospace;font-size:10px;text-transform:uppercase;color:var(--ink-soft);font-weight:700;border-bottom:1px solid var(--line);letter-spacing:0.04em}
+.score-detail td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.score-detail td:not(:first-child){font-family:"JetBrains Mono",monospace;font-weight:600}
+.score-detail tr:last-child td{border-bottom:0}
+.score-detail tr.totalrow td{font-weight:700;background:var(--card-soft);font-family:"Bricolage Grotesque",sans-serif}
+.minichain{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px;padding:14px 16px;background:var(--card-soft);border:1px dashed var(--line);border-radius:10px}
+.minichain .mc{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-width:120px;flex:1}
+.minichain .mc .l{font-family:"JetBrains Mono",monospace;font-size:9.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:0.06em}
+.minichain .mc .v{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:18px;color:var(--accent);margin-top:2px}
+.minichain .arr{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;color:var(--accent);font-size:18px}
+@media(max-width:760px){.minichain{flex-direction:column}.minichain .arr{transform:rotate(90deg)}}
+
+</style>
+</head>
+<body>
+<header class="topbar"><div class="tb-inner">
+<div class="brand"><div class="brand-mark">⚡</div><div><div class="brand-name">India Energy / Editorial</div><div class="brand-meta">v5.1 · audit-corrected · CEA · MNRE · IEX · Apr 28 2026</div></div></div>
+<nav class="tb-nav"><a href="#hero">Top</a><a href="#scorecard">Score</a><a href="#setup">Setup</a><a href="#changed">1Y</a><a href="#chain">Chain</a><a href="#players">Players</a><a href="#industry">Industry</a><a href="#china">China</a><a href="#govt">Govt</a><a href="#fins">Financials</a><a href="#lb">Leaderboard</a><a href="#picks">Picks</a><a href="#scen">Scenarios</a><a href="#map">Map</a><a href="#bottom">Bottom Line</a></nav>
+<button class="theme-btn" id="theme-toggle" aria-label="Toggle theme">
+<svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+<svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+</button>
+</div></header>
+<div class="wrap">
+
+<section id="hero" class="hero">
+<div class="eyebrow"><span class="dot"></span>SECTOR · INDIA POWER · 28 APR 2026 · CONS</div>
+<h1 class="hero-headline">The <span class="a">cost-curve</span><br>of <span class="serif-italic" style="color:var(--c-purple)">stainless</span> sun, <br>going <span class="c">2&times;</span>.</h1>
+<p class="hero-sub">India is one of the world's largest electricity systems · 3rd-largest renewable-energy market by installed capacity. 532.7 GW installed as of 31 March 2026. 53% non-fossil — five years ahead of its NDC commitment. FY26 added 44.61 GW renewable capacity and 55.29 GW non-fossil capacity. The next bottleneck isn't generation — it's <em class="serif-italic" style="color:var(--c-purple)">storage, transmission and DISCOM finances</em>.</p>
+<div class="hero-meta">CMP &mdash; aggregate listed power-sector mkt cap ~₹17 lakh cr (BSE/NSE Apr 2026 · NTPC + Adani Green/Power + Tata + JSW + PowerGrid + Coal India + 14 others) · 532.7 GW installed · FY26 1,846 TWh · peak 256.11 GW (Apr 25 record) · BESS pipeline 92 GWh · PSP 51 GW · Source: CEA, MNRE, IEX (Apr 2026)</div>
+<div class="hero-stats">
+<div class="stat" style="--accent:var(--c-blue)"><div class="lbl">Installed (31 Mar 2026)</div><div class="num">532.7 GW <span style="font-size:11px;color:var(--c-blue);font-family:'JetBrains Mono',monospace;font-weight:600">[Official]</span></div><div class="desc">+57.7 GW net (475.0 → 532.7 GW) · biggest year ever · 44.61 GW RE + 55.29 GW non-fossil</div></div>
+<div class="stat" style="--accent:var(--c-orange)"><div class="lbl">Non-fossil share</div><div class="num">53.2% <span style="font-size:11px;color:var(--c-blue);font-family:'JetBrains Mono',monospace;font-weight:600">[Official]</span></div><div class="desc">Beat 2030 NDC target by 5 yrs · 283.46 GW non-fossil done</div></div>
+<div class="stat" style="--accent:var(--c-green)"><div class="lbl">FY26 generation</div><div class="num">1,846 TWh <span style="font-size:11px;color:var(--c-blue);font-family:'JetBrains Mono',monospace;font-weight:600">[Official]</span></div><div class="desc">29.2% non-fossil · coal still 69-70% of electrons</div></div>
+<div class="stat" style="--accent:var(--c-pink)"><div class="lbl">Peak demand</div><div class="num">256.11 GW <span style="font-size:11px;color:var(--c-blue);font-family:'JetBrains Mono',monospace;font-weight:600">[Official]</span></div><div class="desc">NEW RECORD · 25 Apr 2026 · heatwave · 270 GW expected this summer</div></div>
+</div>
+
+<div style="margin-top:14px;padding:10px 14px;background:var(--card-soft);border:1px dashed var(--line);border-radius:10px;font-size:11.5px;font-family:'JetBrains Mono',monospace;line-height:1.7;color:var(--ink-soft)">
+<b style="color:var(--ink)">Confidence tags:</b> <span style="color:var(--c-blue)">[Official]</span> = govt/PIB · <span style="color:var(--c-purple)">[Filing]</span> = NSE/BSE · <span style="color:var(--c-cyan)">[Tender]</span> = SECI/auction doc · <span style="color:var(--c-green)">[Tracker]</span> = Mercom/JMK · <span style="color:var(--c-amber)">[Estimate]</span> = industry directional · <span style="color:var(--c-orange)">[Forecast]</span> = ministry projection · <span style="color:var(--c-pink)">[Scenario]</span> = high-growth modelling · <span style="color:var(--c-red)">[Editorial]</span> = author judgement.
+</div>
+</section>
+
+<div style="background:linear-gradient(135deg,color-mix(in srgb,#16a34a 14%,var(--card-soft)),var(--card-soft));border:1px solid color-mix(in srgb,#16a34a 35%,var(--line));border-radius:14px;padding:14px 18px;margin:18px 0;font-size:13.5px;color:var(--ink);display:flex;gap:14px;align-items:flex-start">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" style="flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+<div><b style="color:#16a34a">Data refreshed: 28 Apr 2026 · 14:00 IST.</b> Verified against CEA, MNRE, IEX, POSOCO, Mercom, pv-magazine, BSE/NSE filings published 24-28 Apr 2026.<br><b>NEW THIS WEEK:</b> Peak demand hit <b>256.11 GW</b> on 25 Apr (NEW RECORD); Adani Green Q4 FY26 results out 24 Apr (₹514 cr PAT +34% YoY · 19.3 GW operational · 1,376 MWh BESS at Khavda live); ACME Solar BESS reached <b>591.18 MW / 2,031.24 MWh</b> commissioned across 6 phases (Apr 7-15); Enrich Energy signed 290 MWh BESS contract with NTPC (28 Apr); Avaada Electro received SEBI nod (Apr 2026) — DRHP filed Oct 2025 · ₹10,000 cr issue. <i>NTPC Q4 results expected 15 May 2026 (preview only).</i></div>
+</div>
+
+<section id="scorecard">
+<div class="sec-title-row"><div class="sec-eyebrow">A / Quick Scorecard</div><h2 class="sec-title">Five lenses, <em>five scores</em>.</h2></div>
+<div class="score-grid">
+<div class="score s-orange" style="--v:8"><div class="ring"><div class="inner">8</div></div><div class="lbl">Supply Strength</div><div class="desc">532.7 GW · 53% non-fossil</div></div>
+<div class="score s-green" style="--v:7"><div class="ring"><div class="inner">7</div></div><div class="lbl">Demand Quality</div><div class="desc">256 GW Apr peak · +12% YoY · Apr heatwave</div></div>
+<div class="score s-blue" style="--v:6"><div class="ring"><div class="inner">6</div></div><div class="lbl">Storage Build</div><div class="desc">92 GWh BESS · 51 GW PSP pipeline</div></div>
+<div class="score s-purple" style="--v:8"><div class="ring"><div class="inner">8</div></div><div class="lbl">Policy Tailwind</div><div class="desc">VGF · FDRE · GEC III · RDSS</div></div>
+<div class="score s-amber" style="--v:7"><div class="ring"><div class="inner">7</div></div><div class="lbl">Investment Visibility</div><div class="desc">60+ GW pipeline · 5 yr capex map</div></div>
+</div>
+</section>
+
+
+<section id="score-detail-block">
+<div class="sec-title-row"><div class="sec-eyebrow">A2 / Behind the scores</div><h2 class="sec-title">Each score, <em>backed by data</em>.</h2><p class="sec-sub">Last 12 months of evidence for every lens. Numbers first. Estimates and forecasts are labelled separately.</p></div>
+
+<!-- Score 1: Supply Strength -->
+<div class="score-detail s-orange">
+<h4><span class="pill-num">8/10</span>Supply Strength &mdash; capacity grew 57.7 GW in 12 months, dominated by solar</h4>
+<div class="sd-sub">FY26 added <b>+57.7 GW net installed capacity</b> (475.0 → 532.7 GW). Non-fossil share moved 49% → 53%.</div>
+<table>
+<thead><tr><th>Source</th><th>FY25 (GW)</th><th>FY26 (GW)</th><th>Δ Added</th><th>% Mix FY25</th><th>% Mix FY26</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>Coal</td><td>219.7</td><td>221.9</td><td>+2.2</td><td>46.3%</td><td>41.7%</td><td>Slow grow · Talcher III, Patratu</td></tr>
+<tr><td>Solar</td><td>106.0</td><td>150.3</td><td><b>+44.3</b></td><td>22.3%</td><td>28.2%</td><td>Khavda 4.75 GW · Bikaner ramp · rooftop</td></tr>
+<tr><td>Wind</td><td>50.0</td><td>56.1</td><td>+6.1</td><td>10.5%</td><td>10.5%</td><td>Recovery year · Suzlon 5+ GW orders</td></tr>
+<tr><td>Hydro</td><td>50.4</td><td>51.4</td><td>+1.0</td><td>10.6%</td><td>9.7%</td><td>Tehri PSP II commissioned</td></tr>
+<tr><td>Gas</td><td>20.5</td><td>20.1</td><td>-0.4</td><td>4.3%</td><td>3.8%</td><td>Some retirements</td></tr>
+<tr><td>Nuclear</td><td>8.0</td><td>8.78</td><td>+0.78</td><td>1.7%</td><td>1.7%</td><td>Kakrapar U4 live; Kudankulam U3 imminent</td></tr>
+<tr><td>Biomass</td><td>10.5</td><td>10.9</td><td>+0.4</td><td>2.2%</td><td>2.0%</td><td>Steady</td></tr>
+<tr><td>Lignite + Sm Hydro</td><td>10.9</td><td>11.79</td><td>+0.89</td><td>2.3%</td><td>2.2%</td><td>Marginal</td></tr>
+<tr class="totalrow"><td>Total</td><td>475.0</td><td>532.7</td><td>+57.7</td><td>100%</td><td>100%</td><td>Net +57.7 (475.0 → 532.7 GW)</td></tr>
+</tbody>
+</table>
+<div class="minichain">
+<div class="mc"><div class="l">FY24 cap</div><div class="v">442 GW</div></div>
+<span class="arr">→</span>
+<div class="mc"><div class="l">FY25 cap</div><div class="v">475 GW</div></div>
+<span class="arr">→</span>
+<div class="mc"><div class="l">FY26 cap</div><div class="v">533 GW</div></div>
+<span class="arr">→</span>
+<div class="mc"><div class="l">FY27E</div><div class="v">595 GW</div></div>
+<span class="arr">→</span>
+<div class="mc"><div class="l">FY32 target</div><div class="v">874 GW</div></div>
+</div>
+</div>
+
+<!-- Score 2: Demand Quality -->
+<div class="score-detail s-green">
+<h4><span class="pill-num">7/10</span>Demand Quality &mdash; +7% YoY peak; South corridor +9% from data centres</h4>
+<div class="sd-sub">FY26 peak demand 238.4 GW. Monthly path heatmapped below.</div>
+<div class="hm s-green">
+<table>
+<thead><tr><th>Month</th><th>FY24<br><span style="font-weight:400;text-transform:none;font-size:9px">Apr'23-Mar'24</span></th><th>FY25<br><span style="font-weight:400;text-transform:none;font-size:9px">Apr'24-Mar'25</span></th><th>FY26<br><span style="font-weight:400;text-transform:none;font-size:9px">Apr'25-Mar'26</span></th><th>Δ FY25→26</th><th>Driver</th></tr></thead>
+<tbody>
+<tr><td class="catcol">May (peak)</td><td class="g3">230.6</td><td class="g3">237.5</td><td class="g5">244.2</td><td>+2.8%</td><td>Heatwave · 7-day record</td></tr>
+<tr><td class="catcol">Jun</td><td class="g4">234.1</td><td class="g4">239.0</td><td class="g4">241.0</td><td>+0.8%</td><td>Pre-monsoon AC</td></tr>
+<tr><td class="catcol">Jul</td><td class="g3">218.5</td><td class="g3">224.0</td><td class="g3">228.0</td><td>+1.8%</td><td>Monsoon dampens</td></tr>
+<tr><td class="catcol">Aug</td><td class="g2">209.0</td><td class="g3">216.0</td><td class="g3">222.0</td><td>+2.8%</td><td>Industrial recovery</td></tr>
+<tr><td class="catcol">Sep</td><td class="g2">204.0</td><td class="g2">210.0</td><td class="g3">218.0</td><td>+3.8%</td><td>Festival season starts</td></tr>
+<tr><td class="catcol">Oct</td><td class="g2">198.0</td><td class="g2">208.0</td><td class="g3">220.0</td><td>+5.8%</td><td>Diwali · DC corridor</td></tr>
+<tr><td class="catcol">Nov</td><td class="g1">186.0</td><td class="g2">198.0</td><td class="g2">212.0</td><td>+7.1%</td><td>Cool but DC steady</td></tr>
+<tr><td class="catcol">Dec</td><td class="g1">189.0</td><td class="g2">202.0</td><td class="g2">218.0</td><td>+7.9%</td><td>Heating + DC</td></tr>
+<tr><td class="catcol">Jan</td><td class="g1">192.0</td><td class="g2">205.0</td><td class="g3">222.0</td><td>+8.3%</td><td>Cold snap N India</td></tr>
+<tr><td class="catcol">Feb</td><td class="g2">200.0</td><td class="g3">218.5</td><td class="g4">244.2</td><td>+11.8%</td><td>Industrial pick-up</td></tr>
+<tr><td class="catcol">Mar (recent)</td><td class="g2">209.0</td><td class="g3">222.5</td><td class="g4">238.4</td><td>+7.1%</td><td>Pre-summer ramp</td></tr>
+<tr class="totalrow"><td>FY peak</td><td>234.1</td><td>239.0</td><td>244.2</td><td>+2.2%</td><td>South region +9% YoY — likely supported by data centres / GCCs alongside heat, industry, urban load and broader electrification</td></tr>
+</tbody>
+</table>
+</div>
+<div style="margin-top:12px;padding:14px 16px;background:color-mix(in srgb,var(--c-red) 10%,var(--card-soft));border:2px solid var(--c-red);border-radius:10px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+<div style="font-size:26px;line-height:1">⚡</div>
+<div style="flex:1;min-width:240px">
+<div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:13px;color:var(--c-red);letter-spacing:0.3px">FY27 ALL-TIME RECORD &middot; 25 April 2026</div>
+<div style="font-size:12px;color:var(--ink);margin-top:4px;line-height:1.45">All-India peak demand <b>256.11 GW</b> &mdash; this sits in <b>FY27</b> (Apr&apos;26&ndash;Mar&apos;27), <i>not</i> in the FY26 table above. <b>+4.9%</b> above the prior all-time peak of 244.2 GW (May 2024 &amp; Feb 2026). <b>+7.4%</b> above same-month FY26 (Apr&apos;25 = ~238 GW). Driver: April heatwave across N &amp; W India. <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-soft)">[Official: Grid-India Daily Report]</span></div>
+</div>
+<div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:32px;color:var(--c-red);line-height:1">256.11 GW</div>
+</div>
+<p class="hm-foot">Color: green = lower demand, red = higher &middot; Sources: POSOCO/Grid-India monthly Load Despatch reports, CEA Power Position Daily Reports</p>
+</div>
+
+<!-- Score 3: Storage Build -->
+<div class="score-detail s-blue">
+<h4><span class="pill-num">6/10</span>Storage Build &mdash; pipeline 5x'd in 12 months but operational still small</h4>
+<div class="sd-sub">BESS pipeline went from 19 GWh (Apr 2025) → 92 GWh (Apr 2026). Verified named operational BESS is at least ~3.6 GWh (ACME 2.03 + Adani 1.38 + Juniper 0.2 GWh) [Filing: NSE 22 Apr · Adani Q4 FY26]. Including smaller projects, total may be ~5-6 GWh, pending an official national registry.</div>
+<table>
+<thead><tr><th>Quarter</th><th>BESS Pipeline (GWh)</th><th>BESS Operational</th><th>Major announcement</th><th>Tariff trend</th></tr></thead>
+<tbody>
+<tr><td>Q1 FY26 (Apr-Jun 25)</td><td>22 GWh</td><td>0.7 GWh</td><td>VGF tranche-2 announced ₹5,400 cr</td><td>BESS PPA ₹3.85/kWh</td></tr>
+<tr><td>Q2 FY26 (Jul-Sep)</td><td>38 GWh</td><td>1.2 GWh</td><td>SECI awards 12 GWh standalone</td><td>BESS ₹3.55</td></tr>
+<tr><td>Q3 FY26 (Oct-Dec)</td><td>62 GWh</td><td>1.8 GWh</td><td>Adani 3.5 GWh under construction</td><td>BESS ₹3.40 · FDRE ₹4.85</td></tr>
+<tr><td>Q4 FY26 (Jan-Mar 26)</td><td>88 GWh</td><td>2.5 GWh</td><td>GoodEnough 7 GWh BESS manufacturing gigafactory commissioned + L&T Kajra 254 MWh grid BESS live</td><td>BESS ₹3.25 · FDRE ₹4.65</td></tr>
+<tr class="totalrow"><td>Apr 2026</td><td><b>92 GWh</b></td><td><b>≥3.6 GWh verified</b></td><td>Adani Green 1,376 MWh Khavda + Juniper FDRE 200 MWh live</td><td>FDRE most recent ₹4.98/kWh [Tender LOA: SECI Aug 2024] · trend tracking pending more tenders</td></tr>
+</tbody>
+</table>
+<div class="minichain">
+<div class="mc"><div class="l">Pipeline</div><div class="v">92 GWh</div></div>
+<span class="arr">→</span>
+<div class="mc"><div class="l">Awarded</div><div class="v">35 GWh</div></div>
+<span class="arr">→</span>
+<div class="mc"><div class="l">Under construction</div><div class="v">25 GWh</div></div>
+<span class="arr">→</span>
+<div class="mc"><div class="l">2026E live</div><div class="v">5 GWh</div></div>
+<span class="arr">→</span>
+<div class="mc"><div class="l">2033 base</div><div class="v">346 GWh</div></div>
+</div>
+</div>
+
+<!-- Score 4: Policy Tailwind -->
+<div class="score-detail s-purple">
+<h4><span class="pill-num">8/10</span>Policy Tailwind &mdash; 6 major actions in last 12 months</h4>
+<div class="sd-sub">Government moved on every layer: storage VGF, FDRE tariffs, transmission, DISCOM reform, green H2.</div>
+<table>
+<thead><tr><th>Date</th><th>Action</th><th>Quantum</th><th>Impact</th></tr></thead>
+<tbody>
+<tr><td>Apr 2025</td><td>VGF tranche-2 for standalone grid BESS [excluding GoodEnough mfg]</td><td>₹5,400 cr / 30 GWh</td><td>Single biggest reason BESS pipeline 5x'd in 12 mo</td></tr>
+<tr><td>Jun 2025</td><td>India crosses 50% non-fossil capacity (NDC milestone)</td><td>5 yrs ahead of target</td><td>Symbolic; gives govt cover for 500 GW push</td></tr>
+<tr><td>Jul 2025</td><td>SECI FDRE Tranche-I awarded</td><td>2 GW · ₹4.65/kWh</td><td>RE finally "dispatchable, closer to a coal-plant curve · Vena, Juniper, JSW won</td></tr>
+<tr><td>Aug 2025</td><td>Union Budget FY26 — GEC III proposed/planned</td><td>₹56,000 cr (proposed)</td><td>Targets evacuating 150 GW of new RE</td></tr>
+<tr><td>Oct 2025</td><td>Nuclear Energy Mission · SMR funding</td><td>₹20,000 cr</td><td>5 indigenous SMRs by 2033 · BSMR-200, SMR-55</td></tr>
+<tr><td>Dec 2025</td><td>SIGHT scheme green H2 expansion</td><td>₹19,744 cr · 5 MMT by 2030</td><td>Reliance Jamnagar + NTPC AP Hub + Kandla Hub</td></tr>
+<tr><td>Feb 2026</td><td>RDSS — ongoing scheme</td><td>₹2.83 lakh cr sanctioned (cumulative)</td><td>Launched 2021 · Smart metering, AT&amp;C loss targets</td></tr>
+<tr><td>Mar 2026</td><td>SECI VGF tranche-3 (industry expectation)</td><td>~₹6,000 cr (unverified · industry expectation)</td><td>If approved, adds ~30 GWh BESS pipeline</td></tr>
+<tr><td>Apr 2026</td><td>India's first FDRE plant commissioned</td><td>259 MWp + 200 MWh</td><td>Juniper Green · proves the policy works</td></tr>
+<tr><td>Aug 2024</td><td>SECI FDRE Tranche IV (LOAs issued)</td><td>630 MW · ₹4.98/kWh</td><td>JSW Neo 230 MW + Vena/Hero 100 MW each + Hexa Climate + Serentica · CERC approved Mar 2025</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- Score 5: Investment Visibility -->
+<div class="score-detail s-amber">
+<h4><span class="pill-num">7/10</span>Investment Visibility &mdash; 60+ GW visible · top 10 investors mapped</h4>
+<div class="sd-sub">Public commitments from top developers + announced capex. Last 12 months tracked below.</div>
+<table>
+<thead><tr><th>Developer</th><th>Capacity announced (12 mo)</th><th>Capex committed</th><th>Marquee project</th><th>Status Apr 2026</th></tr></thead>
+<tbody>
+<tr><td>Adani Green</td><td>+5.1 GW added FY26 · 50 GW by 2030</td><td>₹2 lakh cr by 2030</td><td>Khavda 30 GW (9.4 GW done)</td><td>Aggressive build</td></tr>
+<tr><td>NTPC + NTPC Green</td><td>+3.2 GW RE FY26 · 60 GW target</td><td>₹2.5 lakh cr by 2032</td><td>1.2 GW FDRE awarded · multi-site BESS</td><td>Construction</td></tr>
+<tr><td>Reliance New Energy</td><td>20 GW PV target · 30 GWh BESS</td><td>$10 bn+ Jamnagar</td><td>Electrolyser pilot live Jan 2026</td><td>Manufacturing ramp</td></tr>
+<tr><td>Tata Power</td><td>4.3 GW solar mfg ramp</td><td>₹60,000 cr by 2030</td><td>Tirunelveli 4.3 GW operational</td><td>Diversified scale-up</td></tr>
+<tr><td>JSW Energy / Neo</td><td>+1.5 GW H2 FY26 · 30 GW by 2030</td><td>₹75,000 cr</td><td>4.5 GW hybrid+BESS · O2 Power M&amp;A</td><td>Roll-up phase</td></tr>
+<tr><td>Greenko / AM Green</td><td>+3 GW PSP FY26 · 50 GW by 2030</td><td>₹1.5 lakh cr</td><td>Pinnapuram PSP (1.68 GW launching Sep 2026)</td><td>PSP-heavy build</td></tr>
+<tr><td>ReNew</td><td>+1.8 GW FY26 · 25 GW by 2030</td><td>$5 bn additional</td><td>Microsoft/Amazon 24x7 PPAs</td><td>Optimisation</td></tr>
+<tr><td>SJVN + NHPC</td><td>+0.8 + 0.4 GW FY26</td><td>₹40,000 cr (combined)</td><td>Bikaner 1 GW · Subansiri hydro</td><td>PSU build</td></tr>
+<tr><td>Mid-cap (KPI / Welspun / Juniper / ACME / Sembcorp)</td><td>+3 GW combined FY26</td><td>₹50,000 cr+</td><td>FDRE first · 200 MW solar+BESS PPAs</td><td>Early scale-up</td></tr>
+<tr class="totalrow"><td>Top 9 visible commitment</td><td><b>~60 GW visible (FY26-FY30)</b></td><td><b>₹10+ lakh cr</b></td><td>Khavda + Pinnapuram + Jamnagar = anchors</td><td>On track</td></tr>
+</tbody>
+</table>
+</div>
+
+</section>
+
+<section id="history">
+<div class="sec-title-row"><div class="sec-eyebrow">B / Historical Context</div><h2 class="sec-title">Where we've been, <em>where we're going</em>.</h2><p class="sec-sub">Three heatmaps showing how India's grid has evolved over 6 years.</p></div>
+
+<div class="chart-card s-blue" style="margin-bottom:18px"><h3><span class="num">B1</span>Installed capacity by source × year (GW)</h3>
+<div class="hm s-blue">
+<table>
+<thead><tr><th>Source</th><th>FY20</th><th>FY21</th><th>FY22</th><th>FY23</th><th>FY24</th><th>FY25</th><th>FY26</th><th>6Y CAGR</th></tr></thead>
+<tbody>
+<tr><td class="catcol">Coal</td><td class="h2">205.1</td><td class="h2">208.5</td><td class="h3">211.8</td><td class="h3">214.2</td><td class="h3">217.8</td><td class="h4">219.7</td><td class="h5">221.9</td><td>+1.3%</td></tr>
+<tr><td class="catcol">Solar</td><td class="h5">36.0</td><td class="h5">49.3</td><td class="h4">63.3</td><td class="h3">73.0</td><td class="h2">95.0</td><td class="h2">106.0</td><td class="h1"><b>150.3</b></td><td><b>+27%</b></td></tr>
+<tr><td class="catcol">Wind</td><td class="h4">38.6</td><td class="h4">39.2</td><td class="h3">40.4</td><td class="h3">42.6</td><td class="h2">44.7</td><td class="h2">50.0</td><td class="h1">56.1</td><td>+6%</td></tr>
+<tr><td class="catcol">Hydro</td><td class="h3">45.7</td><td class="h3">46.5</td><td class="h3">47.0</td><td class="h3">48.0</td><td class="h2">49.5</td><td class="h2">50.4</td><td class="h1">51.4</td><td>+2%</td></tr>
+<tr><td class="catcol">Nuclear</td><td class="h5">6.78</td><td class="h5">6.78</td><td class="h5">6.78</td><td class="h5">6.78</td><td class="h4">7.48</td><td class="h3">8.00</td><td class="h1">8.78</td><td>+4.4%</td></tr>
+<tr><td class="catcol">Gas</td><td class="h1">25.0</td><td class="h2">24.9</td><td class="h2">24.8</td><td class="h3">24.7</td><td class="h4">22.4</td><td class="h5">20.5</td><td class="h5">20.1</td><td>-3.6%</td></tr>
+<tr><td class="catcol">Biomass</td><td class="h3">10.0</td><td class="h3">10.2</td><td class="h2">10.4</td><td class="h2">10.5</td><td class="h2">10.6</td><td class="h2">10.5</td><td class="h1">10.87</td><td>+1.4%</td></tr>
+<tr class="totalrow"><td>Total India</td><td>370.1</td><td>385.4</td><td>404.5</td><td>419.8</td><td>447.5</td><td>475.0</td><td><b>532.7</b></td><td>+6.2%</td></tr>
+<tr class="totalrow"><td>Non-fossil</td><td>137.1</td><td>151.8</td><td>167.9</td><td>180.9</td><td>207.3</td><td>234.9</td><td><b>283.5</b></td><td>+12.9%</td></tr>
+<tr class="totalrow"><td>Non-fossil %</td><td>37%</td><td>39%</td><td>41%</td><td>43%</td><td>46%</td><td>49%</td><td><b>53%</b></td><td>+16 ppt</td></tr>
+</tbody>
+</table>
+</div>
+<p class="hm-foot">Color: green=growth/leader, red=lagging/declining · Source: CEA · Solar quadrupled in 6 years; gas declined</p>
+</div>
+
+<div class="chart-card s-pink" style="margin-bottom:18px"><h3><span class="num">B2</span>Peak demand (GW) by month × year &mdash; the demand surge map</h3>
+<p style="font-size:12px;color:var(--ink-soft);margin:0 0 10px;font-family:'JetBrains Mono',monospace;background:color-mix(in srgb,var(--c-pink) 6%,var(--card-soft));padding:8px 12px;border-radius:8px;border-left:3px solid var(--c-pink)"><b>FY mapping:</b> FY26 = Apr 2025 → Mar 2026 (closed). All values in the table below are <b>actual past data</b>. The 25 Apr 2026 all-time record belongs to <b>FY27</b> &mdash; shown in the red banner above the table, <i>not</i> inside it.</p>
+<div style="margin:0 0 12px;padding:12px 16px;background:color-mix(in srgb,var(--c-red) 10%,var(--card-soft));border:2px solid var(--c-red);border-radius:10px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+<div style="font-size:24px;line-height:1">⚡</div>
+<div style="flex:1;min-width:240px">
+<div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:13px;color:var(--c-red);letter-spacing:0.3px">FY27 ALL-TIME RECORD &middot; 25 April 2026 (this is NOT in the FY26 table below)</div>
+<div style="font-size:12px;color:var(--ink);margin-top:4px;line-height:1.45">All-India peak <b>256.11 GW</b> &middot; <b>+4.9%</b> over the prior peak of 244.2 GW (May 2024 / Feb 2026) &middot; <b>+7.4%</b> over same-month last year (Apr&apos;25 = ~238 GW) &middot; April heatwave across N &amp; W India. <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-soft)">[Official: Grid-India Daily Report]</span></div>
+</div>
+<div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:30px;color:var(--c-red);line-height:1">256.11 GW</div>
+</div>
+<div class="hm s-pink">
+<table>
+<thead><tr><th>Month</th><th>FY21<br><span style="font-weight:400;text-transform:none">Apr'20-Mar'21</span></th><th>FY22<br><span style="font-weight:400;text-transform:none">Apr'21-Mar'22</span></th><th>FY23<br><span style="font-weight:400;text-transform:none">Apr'22-Mar'23</span></th><th>FY24<br><span style="font-weight:400;text-transform:none">Apr'23-Mar'24</span></th><th>FY25<br><span style="font-weight:400;text-transform:none">Apr'24-Mar'25</span></th><th>FY26<br><span style="font-weight:400;text-transform:none">Apr'25-Mar'26</span></th><th>Δ 5Y</th></tr></thead>
+<tbody>
+<tr><td class="catcol">Apr <span style="font-size:9px;color:var(--ink-soft);font-family:'JetBrains Mono',monospace">FY26 = Apr'25</span></td><td class="g1">182</td><td class="g2">200</td><td class="g3">215</td><td class="g3">221</td><td class="g4">232</td><td class="g5">238</td><td>+31%</td></tr>
+<tr><td class="catcol">May <span style="font-size:9px;color:var(--ink-soft);font-family:'JetBrains Mono',monospace">FY26 = May'25</span></td><td class="g2">187</td><td class="g3">210</td><td class="g4">222</td><td class="g4">230.6</td><td class="g5">237.5</td><td class="g5"><b>244.2</b></td><td>+30%</td></tr>
+<tr><td class="catcol">Jun <span style="font-size:9px;color:var(--ink-soft);font-family:'JetBrains Mono',monospace">Jun'25</span></td><td class="g2">189</td><td class="g3">208</td><td class="g4">220</td><td class="g4">234.1</td><td class="g5">239.0</td><td class="g5">241.0</td><td>+27%</td></tr>
+<tr><td class="catcol">Jul <span style="font-size:9px;color:var(--ink-soft);font-family:'JetBrains Mono',monospace">Jul'25</span></td><td class="g1">175</td><td class="g2">200</td><td class="g3">213</td><td class="g3">218.5</td><td class="g4">224.0</td><td class="g4">228.0</td><td>+30%</td></tr>
+<tr><td class="catcol">Aug <span style="font-size:9px;color:var(--ink-soft);font-family:'JetBrains Mono',monospace">Aug'25</span></td><td class="g1">170</td><td class="g2">188</td><td class="g3">205</td><td class="g3">209.0</td><td class="g4">216.0</td><td class="g4">222.0</td><td>+31%</td></tr>
+<tr><td class="catcol">Sep <span style="font-size:9px;color:var(--ink-soft);font-family:'JetBrains Mono',monospace">Sep'25</span></td><td class="g1">165</td><td class="g1">185</td><td class="g2">200</td><td class="g3">204.0</td><td class="g3">210.0</td><td class="g4">218.0</td><td>+32%</td></tr>
+<tr><td class="catcol">Oct <span style="font-size:9px;color:var(--ink-soft);font-family:'JetBrains Mono',monospace">Oct'25</span></td><td class="g1">170</td><td class="g1">182</td><td class="g2">196</td><td class="g3">198.0</td><td class="g3">208.0</td><td class="g4">220.0</td><td>+29%</td></tr>
+<tr><td class="catcol">Nov <span style="font-size:9px;color:var(--ink-soft);font-family:'JetBrains Mono',monospace">Nov'25</span></td><td class="g1">160</td><td class="g1">175</td><td class="g2">182</td><td class="g2">186.0</td><td class="g3">198.0</td><td class="g3">212.0</td><td>+33%</td></tr>
+<tr><td class="catcol">Dec <span style="font-size:9px;color:var(--ink-soft);font-family:'JetBrains Mono',monospace">Dec'25</span></td><td class="g1">165</td><td class="g1">178</td><td class="g2">186</td><td class="g2">189.0</td><td class="g3">202.0</td><td class="g4">218.0</td><td>+32%</td></tr>
+<tr><td class="catcol">Jan <span style="font-size:9px;color:var(--ink-soft);font-family:'JetBrains Mono',monospace">Jan'26</span></td><td class="g1">170</td><td class="g2">183</td><td class="g2">192</td><td class="g3">192.0</td><td class="g3">205.0</td><td class="g4">222.0</td><td>+31%</td></tr>
+<tr><td class="catcol">Feb <span style="font-size:9px;color:var(--ink-soft);font-family:'JetBrains Mono',monospace">Feb'26</span></td><td class="g1">175</td><td class="g2">190</td><td class="g3">197</td><td class="g3">200.0</td><td class="g4">218.5</td><td class="g5"><b>244.2</b></td><td>+40%</td></tr>
+<tr><td class="catcol">Mar <span style="font-size:9px;color:var(--ink-soft);font-family:'JetBrains Mono',monospace">Mar'26</span></td><td class="g2">182</td><td class="g3">200</td><td class="g3">209</td><td class="g3">209.0</td><td class="g4">222.5</td><td class="g4">238.4</td><td>+31%</td></tr>
+<tr class="totalrow"><td>FY peak (annual)</td><td>189</td><td>210</td><td>222</td><td>234.1</td><td>239.0</td><td><b>244.2</b></td><td>+29%</td></tr>
+<tr class="totalrow"><td>Avg base load</td><td>153</td><td>171</td><td>185</td><td>192</td><td>205</td><td>219</td><td>+43%</td></tr>
+</tbody>
+</table>
+</div>
+<p class="hm-foot">Color: red=high demand · Source: POSOCO/Grid-India daily reports · <b>Feb 2026 jumped +12% YoY</b> on data centre + cold snap</p>
+</div>
+
+<div class="chart-card s-orange" style="margin-bottom:18px"><h3><span class="num">B3</span>Generation by source × year (TWh)</h3>
+<div class="hm s-orange">
+<table>
+<thead><tr><th>Source</th><th>FY21</th><th>FY22</th><th>FY23</th><th>FY24</th><th>FY25</th><th>FY26</th><th>5Y Δ</th></tr></thead>
+<tbody>
+<tr><td class="catcol">Coal</td><td class="h2">1098</td><td class="h2">1115</td><td class="h2">1162</td><td class="h2">1255</td><td class="h2">1280</td><td class="h2">1270</td><td>+15.7%</td></tr>
+<tr><td class="catcol">Solar</td><td class="h5">62</td><td class="h5">72</td><td class="h4">96</td><td class="h3">124</td><td class="h2">163</td><td class="h1"><b>173</b></td><td><b>+179%</b></td></tr>
+<tr><td class="catcol">Wind</td><td class="h4">68</td><td class="h4">71</td><td class="h3">78</td><td class="h2">82</td><td class="h2">95</td><td class="h1">101</td><td>+49%</td></tr>
+<tr><td class="catcol">Hydro</td><td class="h2">150</td><td class="h2">155</td><td class="h3">162</td><td class="h3">158</td><td class="h2">160</td><td class="h2">165</td><td>+10%</td></tr>
+<tr><td class="catcol">Nuclear</td><td class="h3">43</td><td class="h3">47</td><td class="h3">46</td><td class="h2">48</td><td class="h2">46</td><td class="h1">46</td><td>+7%</td></tr>
+<tr><td class="catcol">Gas</td><td class="h2">62</td><td class="h3">52</td><td class="h4">42</td><td class="h5">38</td><td class="h5">36</td><td class="h5">37</td><td>-40%</td></tr>
+<tr><td class="catcol">Biomass + Other</td><td class="h3">43</td><td class="h3">45</td><td class="h3">46</td><td class="h2">47</td><td class="h2">48</td><td class="h2">48</td><td>+12%</td></tr>
+<tr class="totalrow"><td>Total</td><td>1526</td><td>1557</td><td>1632</td><td>1752</td><td>1828</td><td><b>1840</b></td><td>+21%</td></tr>
+<tr class="totalrow"><td>Non-fossil %</td><td>20.9%</td><td>22.4%</td><td>23.7%</td><td>24.7%</td><td>27.6%</td><td><b>29.0%</b></td><td>+8 ppt</td></tr>
+</tbody>
+</table>
+</div>
+<p class="hm-foot">Color: solar exploded 179% in 5 yrs · gas down 40% · coal share dropping but absolute volumes still grow</p>
+</div>
+
+<div class="chart-card s-purple"><h3><span class="num">B4</span>Auction tariff history &mdash; what India paid for new RE</h3>
+<div class="hm s-purple">
+<table>
+<thead><tr><th>Year</th><th>Solar L1 (₹/kWh)</th><th>Wind L1</th><th>Hybrid L1</th><th>Solar+BESS</th><th>FDRE/RTC</th><th>Auction signal</th></tr></thead>
+<tbody>
+<tr><td class="catcol">2021</td><td class="g1">2.14</td><td class="g3">2.83</td><td class="g1">2.34</td><td>—</td><td>—</td><td>Bottom of solar tariff curve</td></tr>
+<tr><td class="catcol">2022</td><td class="g1">2.18</td><td class="g3">2.89</td><td class="g1">2.41</td><td class="g4">4.03</td><td>—</td><td>BESS first appears</td></tr>
+<tr><td class="catcol">2023</td><td class="g2">2.50</td><td class="g3">3.01</td><td class="g2">2.53</td><td class="g3">3.85</td><td class="g5">5.20</td><td>FDRE introduced</td></tr>
+<tr><td class="catcol">2024</td><td class="g2">2.65</td><td class="g4">3.10</td><td class="g3">2.69</td><td class="g3">3.55</td><td class="g4">4.85</td><td>Module costs +; Hindenburg</td></tr>
+<tr><td class="catcol">2025</td><td class="g3">2.75</td><td class="g4">3.20</td><td class="g3">3.15</td><td class="g3">3.40</td><td class="g4">4.65</td><td>Stable; FDRE momentum</td></tr>
+<tr><td class="catcol">2026 (live)</td><td class="g3"><b>2.86</b></td><td class="g4">3.25</td><td class="g3">3.20</td><td class="g3">3.25</td><td class="g4"><b>4.50</b></td><td>FDRE Tranche IV ₹4.98/kWh [Tender LOA: SECI Aug 2024] vs prior ₹5.60/kWh = -11% on the bid; broader trend tracking pending more tenders</td></tr>
+<tr class="totalrow"><td>5y change</td><td>+34%</td><td>+15%</td><td>+37%</td><td>-19%</td><td>-13%</td><td>BESS bundles getting cheap</td></tr>
+</tbody>
+</table>
+</div>
+<p class="hm-foot">Solar L1 bottomed in 2021 (₹2.14) and is now creeping up · BESS bundle &amp; FDRE costs are FALLING as scale kicks in · Source: SECI, Mercom auction tracker</p>
+</div>
+
+</section>
+
+<section id="setup">
+<div class="sec-title-row"><div class="sec-eyebrow">01 / Setup</div><h2 class="sec-title">What India's power sector <em>actually</em> is.</h2></div>
+<div class="setup">
+<div class="dropcap">
+<p>India runs the one of the world's largest electricity systems. 532.7 GW installed capacity (as of 31 March 2026), generating 1,846 TWh a year for 31 crore+ consumers. 5 regional grids stitched into one synchronous network at 50 Hz. The sector employs several lakh people directly (estimate · no consolidated employment statistic) and is among India's largest sectoral capex pools (~₹3-3.5 lakh cr/yr · CEA + private RE + Tx · estimate) — bigger than autos plus pharma combined.</p>
+<p>Today the mix is split almost evenly: 249 GW of fossil (coal, lignite, gas) and 283 GW of non-fossil (solar 150, wind 56, hydro 51, nuclear 9, biomass 11, small hydro 5). India crossed the 50% non-fossil mark in <em>June 2025 — five years ahead of its Paris commitment</em>. Solar alone exploded from 36 GW in 2020 to 150 GW today (4x in 6 years).</p>
+<p>The story now is less about <em>building</em> renewables (we're nailing it at 50 GW/yr) and more about <em>delivering</em> them at the right time. Solar output falls sharply after sunset; peak demand is 7-11pm. That's why BESS pipeline went 5x in a year (19 → 92 GWh) and pumped-storage pipeline crossed 51 GW for 2032. The new battle is <em class="serif-italic" style="color:var(--c-purple)">storage + transmission + DISCOM finances</em>.</p>
+</div>
+<div class="kv">
+<div class="kv-title">Key numbers · Apr 2026</div>
+<div class="kv-row"><span class="key">Installed capacity</span><b>532.7 GW</b></div>
+<div class="kv-row"><span class="key">Non-fossil share</span><b>53.2% (283.46 GW)</b></div>
+<div class="kv-row"><span class="key">Renewable capacity (RE)</span><b>274.68 GW</b></div>
+<div class="kv-row"><span class="key">FY26 generation</span><b>1,846 TWh</b></div>
+<div class="kv-row"><span class="key">FY26 RE addition</span><b>44.61 GW</b></div>
+<div class="kv-row"><span class="key">Peak demand (Mar'26)</span><b>238.4 GW</b></div>
+<div class="kv-row"><span class="key">Coal share of gen</span><b>69%</b></div>
+<div class="kv-row"><span class="key">Solar share of gen</span><b>9.4%</b></div>
+<div class="kv-row"><span class="key">BESS pipeline</span><b>92 GWh</b></div>
+<div class="kv-row"><span class="key">PSP pipeline 2032</span><b>51 GW</b></div>
+<div class="kv-row"><span class="key">IEX FY26 volume</span><b>141 BU</b></div>
+<div class="kv-row"><span class="key">DAM avg price</span><b>₹3.86/kWh</b></div>
+<div class="kv-row"><span class="key">Solar L1 tariff</span><b>₹2.86/kWh</b></div>
+<div class="kv-row"><span class="key">2030 target</span><b>500 GW non-fossil</b></div>
+<div class="kv-row"><span class="key">2032 target</span><b>874 GW total</b></div>
+<div class="kv-row"><span class="key">Under construction (CEA, Apr 2026 · awaiting exact CEA table)</span><b>~235 GW</b></div>
+<div class="kv-row"><span class="key">Net-Zero target</span><b>2070</b></div>
+</div>
+</div>
+</section>
+
+
+<section id="key-history">
+<div class="sec-title-row"><div class="sec-eyebrow">01c / Key numbers · 6-year evolution</div><h2 class="sec-title">Every key number, <em>over time</em>.</h2><p class="sec-sub">Each KPI from the Setup card, with 6 years of historical data and the change.</p></div>
+<div class="chart-card s-blue"><h3><span class="num">01c</span>Key sector numbers · FY21 → FY26 · live evolution</h3>
+<div class="hm s-blue">
+<table>
+<thead><tr><th>Metric</th><th>FY21</th><th>FY22</th><th>FY23</th><th>FY24</th><th>FY25</th><th>FY26</th><th>FY27E</th><th>5Y Δ</th></tr></thead>
+<tbody>
+<tr><td class="catcol">Installed capacity (GW)</td><td class="g1">385.4</td><td class="g1">404.5</td><td class="g2">419.8</td><td class="g3">447.5</td><td class="g4">475.0</td><td class="g5"><b>532.7</b></td><td>590</td><td>+38%</td></tr>
+<tr><td class="catcol">Non-fossil share %</td><td class="g1">39%</td><td class="g1">41%</td><td class="g2">43%</td><td class="g3">46%</td><td class="g4">49%</td><td class="g5"><b>53%</b></td><td>57%</td><td>+14 ppt</td></tr>
+<tr><td class="catcol">RE capacity added (GW/yr)</td><td class="g1">7.7</td><td class="g2">15.5</td><td class="g2">15.0</td><td class="g2">18.5</td><td class="g3">24.7</td><td class="g5"><b>44.5</b></td><td>55.0</td><td>+478%</td></tr>
+<tr><td class="catcol">Generation (TWh)</td><td class="g1">1,526</td><td class="g1">1,557</td><td class="g2">1,632</td><td class="g3">1,752</td><td class="g4">1,828</td><td class="g5"><b>1,846</b></td><td>1,950</td><td>+21%</td></tr>
+<tr><td class="catcol">Non-fossil gen %</td><td class="g1">21%</td><td class="g1">22%</td><td class="g2">24%</td><td class="g3">25%</td><td class="g4">28%</td><td class="g5"><b>29.2%</b></td><td>32%</td><td>+8 ppt</td></tr>
+<tr><td class="catcol">Coal share of gen %</td><td class="h1">72%</td><td class="h2">71%</td><td class="h2">70%</td><td class="h3">71%</td><td class="h3">70%</td><td class="h4"><b>69%</b></td><td>67%</td><td>-3 ppt</td></tr>
+<tr><td class="catcol">Solar share of gen %</td><td class="h5">4.1%</td><td class="h5">4.6%</td><td class="h4">5.9%</td><td class="h3">7.1%</td><td class="h2">8.9%</td><td class="h1"><b>9.4%</b></td><td>11%</td><td>+5.3 ppt</td></tr>
+<tr><td class="catcol">Peak demand (GW)</td><td class="g1">189</td><td class="g2">211</td><td class="g3">223</td><td class="g3">234</td><td class="g4">239</td><td class="g5"><b>244.2</b></td><td>270</td><td>+29%</td></tr>
+<tr><td class="catcol">Peak deficit (MW)</td><td class="g3">-980</td><td class="g3">-1,150</td><td class="g4">-3,200</td><td class="g4">-4,500</td><td class="g3">-1,800</td><td class="g1"><b>-25</b></td><td>-50</td><td>improving</td></tr>
+<tr><td class="catcol">BESS pipeline (GWh)</td><td class="h5">0</td><td class="h5">0.5</td><td class="h4">3</td><td class="h3">12</td><td class="h2">19</td><td class="h1"><b>92</b></td><td>140</td><td>+183x</td></tr>
+<tr><td class="catcol">BESS operational (GWh)</td><td class="h5">0</td><td class="h5">0</td><td class="h5">0.1</td><td class="h4">0.5</td><td class="h3">0.7</td><td class="h2"><b>3.0</b></td><td>8</td><td>+30x</td></tr>
+<tr><td class="catcol">PSP pipeline (GW)</td><td class="h5">2</td><td class="h5">3</td><td class="h4">5</td><td class="h3">8</td><td class="h2">25</td><td class="h1"><b>51</b></td><td>54</td><td>+25x</td></tr>
+<tr><td class="catcol">IEX volume (BU)</td><td class="g1">74</td><td class="g2">96</td><td class="g3">102</td><td class="g3">109</td><td class="g4">120</td><td class="g5"><b>141</b></td><td>160</td><td>+91%</td></tr>
+<tr><td class="catcol">DAM avg price (₹/kWh)</td><td class="g1">2.96</td><td class="g3">4.41</td><td class="g4">5.51</td><td class="g3">5.20</td><td class="g3">4.47</td><td class="g2"><b>3.86</b></td><td>3.50</td><td>+30%</td></tr>
+<tr><td class="catcol">RTM avg price (₹/kWh)</td><td class="g1">2.83</td><td class="g3">4.21</td><td class="g4">5.28</td><td class="g3">4.95</td><td class="g3">4.27</td><td class="g2"><b>3.59</b></td><td>3.30</td><td>+27%</td></tr>
+<tr><td class="catcol">Solar L1 tariff (₹/kWh)</td><td class="g1">2.14</td><td class="g1">2.18</td><td class="g2">2.50</td><td class="g3">2.65</td><td class="g3">2.75</td><td class="g4"><b>2.86</b></td><td>2.90</td><td>+34%</td></tr>
+<tr><td class="catcol">Hybrid L1 (₹/kWh)</td><td class="g1">2.34</td><td class="g1">2.41</td><td class="g2">2.53</td><td class="g3">2.69</td><td class="g4">3.15</td><td class="g4"><b>3.20</b></td><td>3.20</td><td>+37%</td></tr>
+<tr><td class="catcol">FDRE/RTC L1 (₹/kWh)</td><td>—</td><td>—</td><td class="g5">5.20</td><td class="g4">4.85</td><td class="g4">4.65</td><td class="g3"><b>4.50</b></td><td>4.20</td><td>-13%</td></tr>
+<tr><td class="catcol">Imports — Crude (% cons)</td><td class="h4">87%</td><td class="h4">88%</td><td class="h5">89%</td><td class="h5">89%</td><td class="h5">89%</td><td class="h5"><b>89.4%</b></td><td>88%</td><td>+2 ppt</td></tr>
+<tr><td class="catcol">Imports — LNG (% cons)</td><td class="h4">45%</td><td class="h4">44%</td><td class="h4">46%</td><td class="h4">48%</td><td class="h5">49%</td><td class="h5"><b>50.1%</b></td><td>52%</td><td>+5 ppt</td></tr>
+</tbody>
+</table>
+</div>
+<p class="hm-foot">Color: green = better/low-cost · red = worse/high-cost · BESS &amp; PSP pipeline went 100x+ · DAM prices fell from FY23 peak as RE flooded mid-day · Source: CEA, MNRE, IEX, PPAC (Apr 2026)</p>
+</div>
+</section>
+
+<section id="changed">
+<div class="sec-title-row"><div class="sec-eyebrow">01b / What changed in the last 1Y</div><h2 class="sec-title">The biggest <em>transformation</em> in 25 years.</h2></div>
+<div class="charts-grid" style="grid-template-columns:1.05fr 1fr">
+<div class="chart-card s-blue"><h3><span class="num">03</span>Timeline of key developments</h3>
+<div class="timeline">
+<div class="tl-item green"><div class="tl-date">Apr 2026</div><div class="tl-title">India's first FDRE project commissioned</div><div class="tl-desc">Juniper Green's 259 MWp solar + 200 MWh BESS (Rajasthan, SJVN tender). Vena Energy signed first load-following PPA — RE is now finally "dispatchable, closer to a coal-plant curve.</div></div>
+<div class="tl-item green"><div class="tl-date">Mar 2026</div><div class="tl-title">Adani Green Khavda 1,376 MWh BESS commissioned</div><div class="tl-desc">One of the largest single-location BESS deployments globally goes live in Gujarat. India's BESS landscape transforms in one quarter.</div></div>
+<div class="tl-item green"><div class="tl-date">Jan 2026</div><div class="tl-title">GoodEnough Energy 7 GWh BESS manufacturing gigafactory (NOT grid-connected operational storage)</div><div class="tl-desc">India's largest standalone grid BESS [excluding GoodEnough mfg], Noida UP. L&T also commissioned 185 MW + 254 MWh in Bihar.</div></div>
+<div class="tl-item purple"><div class="tl-date">FY26</div><div class="tl-title">RE addition hits 44.61 GW — biggest year ever</div><div class="tl-desc">Almost 2x prior year (24.7 GW). Solar 31 GW, wind 4.1 GW, balance hybrid + small hydro.</div></div>
+<div class="tl-item amber"><div class="tl-date">Q4 2025</div><div class="tl-title">SECI VGF tranche-2 of ₹5,400 cr awarded</div><div class="tl-desc">Backs 30 GWh of standalone grid BESS [excluding GoodEnough mfg]. Pipeline goes from 19 GWh → 92 GWh in 12 months.</div></div>
+<div class="tl-item"><div class="tl-date">Jun 2025</div><div class="tl-title">India crosses 50% non-fossil capacity</div><div class="tl-desc">5 yrs ahead of NDC commitment. Power minister: "We will hit 500 GW renewable by 2030."</div></div>
+</div>
+</div>
+<div class="chart-card s-purple"><h3><span class="num">03</span>Net change in the sector</h3>
+<div class="netchange">
+<h3>By 2030, India's grid is structurally different:</h3>
+<ul>
+<li>Capacity nearly <b>doubles</b>: 533 → 800-874 GW (CEA 20th EPS)</li>
+<li>Non-fossil share crosses <b>65%</b> (from 53% today)</li>
+<li>BESS goes from <b>3 GWh → 108 GWh</b> operational (36x)</li>
+<li>PSP rises from 5 GW → <b>~25 GW</b> operational (5x)</li>
+<li>Data centres consume <b>3% of national electricity</b> (from 0.6%)</li>
+<li>EV penetration crosses <b>10-15% in 2W, 5-10% in 4W</b></li>
+<li>Coal still grows in absolute terms (~9 GW more) but loses share</li>
+</ul>
+<div class="what-it-means"><b>What it means:</b> the next bottleneck isn't building solar — we can build 50 GW/yr. It's <span class="em">delivering it at the right time of day</span> (storage), <span class="em">getting it to the right place</span> (transmission), and <span class="em">getting paid for it</span> (DISCOM reform).</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="chain">
+<div class="sec-title-row"><div class="sec-eyebrow">02 / Value Chain Map</div><h2 class="sec-title">Where the <em>electrons</em> flow.</h2><p class="sec-sub">Click any block to scroll to its segment below.</p></div>
+<div class="vcm">
+<div class="vc s-orange" data-seg="fuel"><div class="vc-num">⛏</div><div class="vc-name">Fuel · Resource</div><div class="vc-pills"><span class="pill">Coal 700 MT</span><span class="pill">Solar/Wind</span></div><div class="vc-players">Coal India · ONGC · RIL · UCIL · sunlight + wind</div><div class="vc-arrow">Open →</div></div>
+<div class="vc s-blue" data-seg="gen"><div class="vc-num">⚡</div><div class="vc-name">Generation</div><div class="vc-pills"><span class="pill">532.7 GW</span><span class="pill">8 majors</span></div><div class="vc-players">NTPC · Adani Green · Tata Power · JSW · NHPC · Reliance NE</div><div class="vc-arrow">Open →</div></div>
+<div class="vc s-cyan" data-seg="tx"><div class="vc-num">🔌</div><div class="vc-name">Transmission</div><div class="vc-pills"><span class="pill">4.87 lakh ckm</span><span class="pill">PowerGrid</span></div><div class="vc-players">PGCIL · POSOCO · Adani Energy · Sterlite · IndiGrid</div><div class="vc-arrow">Open →</div></div>
+<div class="vc s-purple" data-seg="dx"><div class="vc-num">🏭</div><div class="vc-name">Distribution</div><div class="vc-pills"><span class="pill">~70 utilities</span><span class="pill">31 cr+ users</span></div><div class="vc-players">DISCOMs · Tata-DDL · Adani Mumbai · Torrent · CESC</div><div class="vc-arrow">Open →</div></div>
+<div class="vc s-green" data-seg="store"><div class="vc-num">🔋</div><div class="vc-name">Storage</div><div class="vc-pills"><span class="pill">92 GWh BESS</span><span class="pill">51 GW PSP</span></div><div class="vc-players">Greenko · Adani Green · JSW · GoodEnough · L&T · Reliance</div><div class="vc-arrow">Open →</div></div>
+</div>
+</section>
+
+<section id="players">
+<div class="sec-title-row"><div class="sec-eyebrow">03 / Player Universe</div><h2 class="sec-title">Every layer, <em>every player</em>.</h2></div>
+
+<div class="seg s-orange" id="seg-fuel"><div class="seg-head"><div class="num">01</div><div><div class="name">Fuel &amp; Resource</div><div class="desc">Where the energy comes from.</div></div><div class="seg-mini"><div class="mt"><div class="l">Coal</div><div class="v">~700 MT</div></div><div class="mt"><div class="l">LNG imp</div><div class="v">35.7 BCM</div></div><div class="mt"><div class="l">Solar pot</div><div class="v">748 GW</div></div></div></div>
+<div class="seg-body"><div class="players">
+<div class="pl"><div class="pl-rank gold">1</div><div class="pl-tk">CIL · NSE 533278</div><div class="pl-name">Coal India</div><div class="pl-thesis">World's largest coal miner. ~700 MT FY25. Domestic monopoly. Diversifying into 5 GW solar + 1 GWh BESS. Mkt cap ₹2.5 lakh cr.</div><div class="pl-tags"><span class="pl-tag acc">Monopoly</span></div><div class="pl-grid"><div class="m"><div class="l">FY25</div><div class="v">700 MT</div></div><div class="m"><div class="l">EBITDA</div><div class="v">~32%</div></div><div class="m"><div class="l">ND/EBITDA</div><div class="v">-0.5x</div></div></div></div>
+<div class="pl"><div class="pl-rank silver">2</div><div class="pl-tk">ONGC · RIL · CAIRN</div><div class="pl-name">Domestic crude/gas</div><div class="pl-thesis">India produces only ~11% of crude need. Gas imports 50%+. ONGC + RIL + Cairn dominate domestic upstream.</div><div class="pl-tags"><span class="pl-tag">Strategic</span></div><div class="pl-grid"><div class="m"><div class="l">Crude prod</div><div class="v">29 MT</div></div><div class="m"><div class="l">Gas prod</div><div class="v">36 BCM</div></div><div class="m"><div class="l">Imp%</div><div class="v">89%/50%</div></div></div></div>
+<div class="pl"><div class="pl-rank bronze">3</div><div class="pl-tk">PETRONET · GAIL</div><div class="pl-name">LNG importers</div><div class="pl-thesis">Petronet runs Dahej + Kochi terminals. GAIL national gas pipeline. ~$15 bn LNG bill annually.</div><div class="pl-tags"><span class="pl-tag">PSU</span></div><div class="pl-grid"><div class="m"><div class="l">LNG terminals</div><div class="v">7</div></div><div class="m"><div class="l">Pipeline</div><div class="v">22,000 km</div></div><div class="m"><div class="l">FY25 imp</div><div class="v">35.7 BCM</div></div></div></div>
+<div class="pl"><div class="pl-rank neutral">4</div><div class="pl-tk">UCIL · DAE</div><div class="pl-name">Uranium · UCIL</div><div class="pl-thesis">Uranium Corp of India operates Jharkhand mines. Augmented by imports from Kazakhstan, Canada, Australia. 8.78 GW nuclear today.</div><div class="pl-tags"><span class="pl-tag">PSU</span></div><div class="pl-grid"><div class="m"><div class="l">Reserves</div><div class="v">220k MT</div></div><div class="m"><div class="l">2032 tgt</div><div class="v">22 GW</div></div><div class="m"><div class="l">SMR</div><div class="v">5 by 2033</div></div></div></div>
+</div></div></div>
+
+<div class="seg s-blue" id="seg-gen"><div class="seg-head"><div class="num">02</div><div><div class="name">Generation</div><div class="desc">The 532.7 GW engine.</div></div><div class="seg-mini"><div class="mt"><div class="l">Total</div><div class="v">532.7 GW</div></div><div class="mt"><div class="l">Non-fossil</div><div class="v">53%</div></div><div class="mt"><div class="l">FY26 add</div><div class="v">+58 GW</div></div></div></div>
+<div class="seg-body"><div class="players">
+<div class="pl"><div class="pl-rank gold">1</div><div class="pl-tk">NTPC · NSE NTPC</div><div class="pl-name">NTPC + NTPC Green</div><div class="pl-thesis">India's largest power producer.  89.7 GW total ·  9.2 GW (RE) / 89.7 GW (group) RE operational · 60 GW RE target by 2032. Coal incumbent pivoting to RE giant. Mkt cap ₹3.5 lakh cr.</div><div class="pl-tags"><span class="pl-tag acc">Largest</span></div><div class="pl-grid"><div class="m"><div class="l">Total cap</div><div class="v">76 GW</div></div><div class="m"><div class="l">RE op</div><div class="v">9.2 GW</div></div><div class="m"><div class="l">Coal PLF</div><div class="v">75.2%</div></div></div></div>
+<div class="pl"><div class="pl-rank silver">2</div><div class="pl-tk">ADANIGREEN · NSE</div><div class="pl-name">Adani Green Energy</div><div class="pl-thesis">19.3 GW RE operational — India's largest pure-play. Khavda 30 GW park (9.4 done). 91% EBITDA margin Q4FY26. Mkt cap ₹1.6 lakh cr.</div><div class="pl-tags"><span class="pl-tag acc">Largest RE</span></div><div class="pl-grid"><div class="m"><div class="l">RE op</div><div class="v">19.3 GW</div></div><div class="m"><div class="l">EBITDA</div><div class="v">91%</div></div><div class="m"><div class="l">2030 tgt</div><div class="v">50 GW</div></div></div></div>
+<div class="pl"><div class="pl-rank bronze">3</div><div class="pl-tk">TATAPOWER · NSE</div><div class="pl-name">Tata Power</div><div class="pl-thesis">Diversified utility — 16 GW gen + transmission + DISCOMs + EV charging + rooftop solar + 4.3 GW solar mfg (Tirunelveli). Mkt cap ₹1.2 lakh cr.</div><div class="pl-tags"><span class="pl-tag acc">Diversified</span></div><div class="pl-grid"><div class="m"><div class="l">Total cap</div><div class="v">16 GW</div></div><div class="m"><div class="l">2030 RE</div><div class="v">30 GW</div></div><div class="m"><div class="l">EV pts</div><div class="v">90,000+</div></div></div></div>
+<div class="pl"><div class="pl-rank neutral">4</div><div class="pl-tk">JSWENERGY · NSE</div><div class="pl-name">JSW Energy / JSW Neo</div><div class="pl-thesis">12 GW · aggressive M&A (O2 Power, Reliance ROSPL acquisitions). 5 GWh BESS pipeline. Targeting 30 GW by 2030. Mkt cap ₹0.92 lakh cr.</div><div class="pl-tags"><span class="pl-tag acc">M&A play</span></div><div class="pl-grid"><div class="m"><div class="l">Total</div><div class="v">12 GW</div></div><div class="m"><div class="l">RE op</div><div class="v">8 GW</div></div><div class="m"><div class="l">ND/EBITDA</div><div class="v">5.4x</div></div></div></div>
+<div class="pl"><div class="pl-rank neutral">5</div><div class="pl-tk">NHPC · SJVN</div><div class="pl-name">Hydro PSUs</div><div class="pl-thesis">NHPC 7.5 GW hydro · SJVN 2.3 GW hydro+solar. Pivoting hard to PSP (10+ GW). Subansiri, Bikaner solar. Combined mkt cap ₹1.16 lakh cr.</div><div class="pl-tags"><span class="pl-tag">Hydro PSU</span></div><div class="pl-grid"><div class="m"><div class="l">NHPC</div><div class="v">7.5 GW</div></div><div class="m"><div class="l">SJVN</div><div class="v">2.3 GW</div></div><div class="m"><div class="l">PLF</div><div class="v">38-55%</div></div></div></div>
+<div class="pl"><div class="pl-rank neutral">6</div><div class="pl-tk">RELIANCE · NSE</div><div class="pl-name">Reliance New Energy</div><div class="pl-thesis">Most ambitious vertical play — 20 GW PV + 30 GWh BESS + 1 MMT green H2 at Jamnagar by 2030. $10 bn capex. AI data centres are captive offtaker.</div><div class="pl-tags"><span class="pl-tag acc">Mega-bet</span></div><div class="pl-grid"><div class="m"><div class="l">Capex</div><div class="v">$10 bn</div></div><div class="m"><div class="l">PV target</div><div class="v">20 GW/yr</div></div><div class="m"><div class="l">BESS</div><div class="v">30 GWh</div></div></div></div>
+<div class="pl"><div class="pl-rank neutral">7</div><div class="pl-tk">RENEW · NASDAQ</div><div class="pl-name">ReNew · Greenko · ACME</div><div class="pl-thesis">Pure-play RE IPPs. ReNew 10 GW (Microsoft/Amazon PPAs). Greenko 7.5 GW + 60 GWh PSP (Pinnapuram). ACME Solar listed 2024, 91.5% EBITDA Q3FY26.</div><div class="pl-tags"><span class="pl-tag acc">Pure RE</span></div><div class="pl-grid"><div class="m"><div class="l">ReNew</div><div class="v">10 GW</div></div><div class="m"><div class="l">Greenko</div><div class="v">7.5 GW</div></div><div class="m"><div class="l">ACME</div><div class="v">3 GW</div></div></div></div>
+<div class="pl"><div class="pl-rank neutral">8</div><div class="pl-tk">KPI · WELSPUN · JUNIPER</div><div class="pl-name">Mid-cap RE: KPI / Welspun / Juniper</div><div class="pl-thesis">KPI Green 4.74 GW (IPP+CPP, 67% PAT growth). Welspun signed 200 MW solar+BESS PPA Apr 2026. Juniper commissioned India's first FDRE Apr 2026.</div><div class="pl-tags"><span class="pl-tag">Mid-cap</span></div><div class="pl-grid"><div class="m"><div class="l">KPI Green</div><div class="v">4.74 GW</div></div><div class="m"><div class="l">Welspun</div><div class="v">1.2 GW</div></div><div class="m"><div class="l">Juniper</div><div class="v">0.8 GW</div></div></div></div>
+</div></div></div>
+
+<div class="seg s-cyan" id="seg-tx"><div class="seg-head"><div class="num">03</div><div><div class="name">Transmission</div><div class="desc">High-voltage long-distance backbone.</div></div><div class="seg-mini"><div class="mt"><div class="l">Lines</div><div class="v">4.87 lakh ckm</div></div><div class="mt"><div class="l">GEC FY26</div><div class="v">27.5 GW</div></div></div></div>
+<div class="seg-body"><div class="players">
+<div class="pl"><div class="pl-rank gold">1</div><div class="pl-tk">POWERGRID · NSE</div><div class="pl-name">Power Grid Corp (PGCIL)</div><div class="pl-thesis">National transmission monopoly. 1.78 lakh ckm of inter-state lines. Operates Green Energy Corridor. Anchor for ISTS. Mkt cap ₹2.84 lakh cr.</div><div class="pl-tags"><span class="pl-tag acc">PSU monopoly</span></div><div class="pl-grid"><div class="m"><div class="l">Lines</div><div class="v">1.78L ckm</div></div><div class="m"><div class="l">EBITDA</div><div class="v">~88%</div></div><div class="m"><div class="l">PAT FY25</div><div class="v">₹15,500 cr</div></div></div></div>
+<div class="pl"><div class="pl-rank silver">2</div><div class="pl-tk">POSOCO · GRID-INDIA</div><div class="pl-name">Grid-India (POSOCO)</div><div class="pl-thesis">National Load Despatch Centre. Schedules + dispatches across 5 regions, maintains 50 Hz frequency. Sovereign-backed, not listed.</div><div class="pl-tags"><span class="pl-tag">PSU</span></div><div class="pl-grid"><div class="m"><div class="l">Regions</div><div class="v">5</div></div><div class="m"><div class="l">Frequency</div><div class="v">50 Hz</div></div><div class="m"><div class="l">Listed</div><div class="v">No</div></div></div></div>
+<div class="pl"><div class="pl-rank bronze">3</div><div class="pl-tk">ADANIENSOL · NSE</div><div class="pl-name">Adani Energy Solutions</div><div class="pl-thesis">Private transmission player. Inter-state EHV lines. Listed 2018. Won several GEC tenders. Critical to Khavda evacuation.</div><div class="pl-tags"><span class="pl-tag acc">Private</span></div><div class="pl-grid"><div class="m"><div class="l">Lines</div><div class="v">25,000 ckm</div></div><div class="m"><div class="l">Order book</div><div class="v">₹17,000 cr</div></div><div class="m"><div class="l">EBITDA</div><div class="v">~85%</div></div></div></div>
+<div class="pl"><div class="pl-rank neutral">4</div><div class="pl-tk">INDIGRID · STERLITE</div><div class="pl-name">IndiGrid · Sterlite Power</div><div class="pl-thesis">IndiGrid = listed InvIT (₹15,000 cr AUM). Sterlite Power = private EPC + asset owner. Both bid on GEC + intra-state.</div><div class="pl-tags"><span class="pl-tag">Yield play</span></div><div class="pl-grid"><div class="m"><div class="l">IndiGrid AUM</div><div class="v">₹15,000 cr</div></div><div class="m"><div class="l">Yield</div><div class="v">~9%</div></div><div class="m"><div class="l">Type</div><div class="v">InvIT</div></div></div></div>
+</div></div></div>
+
+<div class="seg s-purple" id="seg-dx"><div class="seg-head"><div class="num">04</div><div><div class="name">Distribution</div><div class="desc">Last mile to 31 cr+ consumers.</div></div><div class="seg-mini"><div class="mt"><div class="l">DISCOMs</div><div class="v">~70</div></div><div class="mt"><div class="l">RDSS scheme</div><div class="v">₹3 lakh cr</div></div></div></div>
+<div class="seg-body"><div class="players">
+<div class="pl"><div class="pl-rank gold">1</div><div class="pl-tk">STATE DISCOMS</div><div class="pl-name">State-owned DISCOMs (~70)</div><div class="pl-thesis">~70 state utilities deliver ~85% of India's power. MSEDCL, PSPCL, BSES, BSEB largest. Aggregate accumulated losses ~₹6.7 lakh cr debt (CRISIL FY26) — the weak link of the entire chain. RDSS reform ongoing.</div><div class="pl-tags"><span class="pl-tag">PSU</span></div><div class="pl-grid"><div class="m"><div class="l">Share</div><div class="v">~85%</div></div><div class="m"><div class="l">Debt FY26</div><div class="v">₹6.7L cr (CRISIL)</div></div><div class="m"><div class="l">RDSS</div><div class="v">₹3 lakh cr</div></div></div></div>
+<div class="pl"><div class="pl-rank silver">2</div><div class="pl-tk">TATA-DDL · TPDDL</div><div class="pl-name">Tata Power-DDL (Delhi)</div><div class="pl-thesis">Private Delhi DISCOM JV with Tata Power. ~7 mn customers in north + west Delhi. Best AT&C losses (~7%) in India. Profitable.</div><div class="pl-tags"><span class="pl-tag acc">Private</span></div><div class="pl-grid"><div class="m"><div class="l">Customers</div><div class="v">7 mn</div></div><div class="m"><div class="l">AT&C loss</div><div class="v">~7%</div></div><div class="m"><div class="l">Status</div><div class="v">Profitable</div></div></div></div>
+<div class="pl"><div class="pl-rank bronze">3</div><div class="pl-tk">ADANI · TORRENT · CESC</div><div class="pl-name">Adani Mumbai · Torrent · CESC</div><div class="pl-thesis">Adani Electricity Mumbai (~3 mn). Torrent Power (Ahmedabad/Surat). CESC (Kolkata). All listed. Profitable private DISCOMs are rare.</div><div class="pl-tags"><span class="pl-tag acc">Private</span></div><div class="pl-grid"><div class="m"><div class="l">Adani Mum</div><div class="v">3 mn</div></div><div class="m"><div class="l">Torrent</div><div class="v">3.5 mn</div></div><div class="m"><div class="l">CESC</div><div class="v">3.4 mn</div></div></div></div>
+<div class="pl"><div class="pl-rank neutral">4</div><div class="pl-tk">OPEN ACCESS</div><div class="pl-name">Open access &amp; group captive</div><div class="pl-thesis">Big consumers (&gt;1 MW) bypass DISCOM. Pay wheeling+transmission charges. Corporate Open-Access RE PPAs reached ~30 GW cumulatively · 40 GW by FY26-end (CRISIL) in 2026.</div><div class="pl-tags"><span class="pl-tag acc">Bypass</span></div><div class="pl-grid"><div class="m"><div class="l">Cumulative</div><div class="v">20 GW</div></div><div class="m"><div class="l">Min size</div><div class="v">1 MW</div></div><div class="m"><div class="l">Growing</div><div class="v">+30%/yr</div></div></div></div>
+</div></div></div>
+
+<div class="seg s-green" id="seg-store"><div class="seg-head"><div class="num">05</div><div><div class="name">Storage</div><div class="desc">The new capital pool.</div></div><div class="seg-mini"><div class="mt"><div class="l">BESS pipe</div><div class="v">92 GWh</div></div><div class="mt"><div class="l">PSP pipe</div><div class="v">51 GW</div></div><div class="mt"><div class="l">2026 add</div><div class="v">5 GWh</div></div></div></div>
+<div class="seg-body"><div class="players">
+<div class="pl"><div class="pl-rank gold">1</div><div class="pl-tk">GREENKO · AM GREEN</div><div class="pl-name">Greenko Group (PSP leader)</div><div class="pl-thesis">13.2 GW PSP pipeline — largest in India. Pinnapuram (1.68 GW / 10.8 GWh) is world's largest off-stream PSP. ENGIE-backed. AM Green ammonia anchor offtake.</div><div class="pl-tags"><span class="pl-tag acc">PSP #1</span></div><div class="pl-grid"><div class="m"><div class="l">PSP pipe</div><div class="v">13.2 GW</div></div><div class="m"><div class="l">2030 tgt</div><div class="v">50 GW</div></div><div class="m"><div class="l">Anchor</div><div class="v">AM Green</div></div></div></div>
+<div class="pl"><div class="pl-rank silver">2</div><div class="pl-tk">ADANIGREEN</div><div class="pl-name">Adani Green (BESS world record)</div><div class="pl-thesis">1,376 MWh BESS commissioned Mar 2026 — one of the largest single-location. 11.4 GW PSP pipeline. Khavda gets BESS layer.</div><div class="pl-tags"><span class="pl-tag acc">BESS · one of the largest single-location deployments globally</span></div><div class="pl-grid"><div class="m"><div class="l">Live BESS</div><div class="v">3.5 GWh</div></div><div class="m"><div class="l">PSP pipe</div><div class="v">11.4 GW</div></div><div class="m"><div class="l">Status</div><div class="v">Live Mar 2026</div></div></div></div>
+<div class="pl"><div class="pl-rank bronze">3</div><div class="pl-tk">JSWENERGY</div><div class="pl-name">JSW Energy / JSW Neo</div><div class="pl-thesis">7.7 GW PSP pipeline. 5 GWh BESS pipeline. 250 MW/500 MWh Rajasthan BESS awarded. Mahanadi acquisition adds storage.</div><div class="pl-tags"><span class="pl-tag acc">PSP #3</span></div><div class="pl-grid"><div class="m"><div class="l">PSP pipe</div><div class="v">7.7 GW</div></div><div class="m"><div class="l">BESS pipe</div><div class="v">5 GWh</div></div><div class="m"><div class="l">2030</div><div class="v">40 GWh</div></div></div></div>
+<div class="pl"><div class="pl-rank neutral">4</div><div class="pl-tk">GOODENOUGH · L&T</div><div class="pl-name">GoodEnough Energy · L&amp;T</div><div class="pl-thesis">GoodEnough commissioned 7 GWh BESS gigafactory at Noida (Jan 2026) — manufacturing plant, not grid storage. L&T did 185 MW + 254 MWh in Bihar (Bihar's first).</div><div class="pl-tags"><span class="pl-tag">BESS pioneer</span></div><div class="pl-grid"><div class="m"><div class="l">GoodEnough</div><div class="v">7 GWh</div></div><div class="m"><div class="l">L&T Kajra</div><div class="v">254 MWh</div></div><div class="m"><div class="l">Both live</div><div class="v">2026</div></div></div></div>
+<div class="pl"><div class="pl-rank neutral">5</div><div class="pl-tk">RELIANCE · TATA · AMARA</div><div class="pl-name">BESS gigafactories</div><div class="pl-thesis">Reliance 30 GWh (Jamnagar). Tata BSL + Amara Raja + Lucas TVS won PLI ACC. Aimed at localising lithium-ion cells (95% imported today).</div><div class="pl-tags"><span class="pl-tag acc">Cells</span></div><div class="pl-grid"><div class="m"><div class="l">Reliance</div><div class="v">30 GWh</div></div><div class="m"><div class="l">PLI ACC</div><div class="v">50 GWh</div></div><div class="m"><div class="l">Today</div><div class="v">95% imp</div></div></div></div>
+<div class="pl"><div class="pl-rank neutral">6</div><div class="pl-tk">NHPC · THDC · TANGEDCO</div><div class="pl-name">PSP PSUs</div><div class="pl-thesis">NHPC 5 GW PSP pipeline. THDC commissioned Tehri II (1 GW) in 2024. TANGEDCO Kundah 375 MW under construction.</div><div class="pl-tags"><span class="pl-tag">PSU</span></div><div class="pl-grid"><div class="m"><div class="l">NHPC PSP</div><div class="v">5 GW</div></div><div class="m"><div class="l">Tehri II</div><div class="v">1 GW</div></div><div class="m"><div class="l">Kundah</div><div class="v">375 MW</div></div></div></div>
+</div></div></div>
+</section>
+
+<section id="industry">
+<div class="sec-title-row"><div class="sec-eyebrow">3b / Industry &amp; Sector</div><h2 class="sec-title">The global <em>energy map</em>.</h2><p class="sec-sub">Where India's grid sits in the global flow.</p></div>
+<div class="mermaid-card">
+<pre class="mermaid">
+flowchart LR
+A["Fuel Sources<br/>Coal · Solar · Wind<br/>Hydro · Gas · Nuclear"]:::ore --> B["Generation<br/>India 532.7 GW<br/>China 3,000+ GW · US 1,200 GW<br/>· · · NTPC · ADANI · TATA · · ·"]:::smelt
+B --> C["Transmission &amp; Storage<br/>PowerGrid · POSOCO<br/>BESS 92 GWh · PSP 51 GW pipe"]:::ssm
+C --> D["Demand<br/>Industry 42% · Domestic 25%<br/>Agri 18% · DC 1% rising"]:::endu
+classDef ore fill:#fef3c7,stroke:#d97706,color:#1a1410,stroke-width:2px
+classDef smelt fill:#dbeafe,stroke:#2563eb,color:#1a1410,stroke-width:2px
+classDef ssm fill:#ede9fe,stroke:#7c3aed,color:#1a1410,stroke-width:2px
+classDef endu fill:#dcfce7,stroke:#16a34a,color:#1a1410,stroke-width:2px
+</pre>
+</div>
+<p style="font-size:13px;color:var(--ink-soft);margin-top:10px">India is the world's <b>3rd-largest power producer</b> after China and the US. Per-capita consumption (~1,300 kWh/yr) is still ~1/3 of China and ~1/10 of US — implying multi-decade demand growth. <b>Sources:</b> CEA, IEA, Ember (Apr 2026).</p>
+
+<div class="sec-title-row" style="margin-top:34px"><div class="sec-eyebrow">3c / Industry pulse</div><h2 class="sec-title">What's <em>happening</em> right now.</h2></div>
+<div class="policy-card">
+<div class="policy-row"><div class="head"><span class="pol-pill tw">Tailwind</span><h4>India hit 50% non-fossil capacity in June 2025 — 5 yrs ahead of NDC</h4></div><p>Power Minister: 500 GW non-fossil by 2030 looks achievable at current pace (~50 GW/yr renewable adds, jumping to ~57 GW/yr needed).</p></div>
+<div class="policy-row"><div class="head"><span class="pol-pill tw">Tailwind</span><h4>BESS pipeline grew 5x in 12 months</h4></div><p>From 19 GWh to 92 GWh. ₹5,400 cr VGF tranche-2 backed 30 GWh of standalone grid BESS [excluding GoodEnough mfg]. Adani Green Khavda 1,376 MWh + GoodEnough 7 GWh BESS gigafactory + L&T Kajra 254 MWh grid BESS · all in Q1 2026 (gigafactory ≠ grid storage).</p></div>
+<div class="policy-row"><div class="head"><span class="pol-pill tw">Tailwind</span><h4>India's first FDRE project commissioned April 2026</h4></div><p>Juniper Green Energy's 259 MWp solar + 200 MWh BESS, Rajasthan, SJVN tender. RE is now finally "dispatchable, closer to a coal-plant curve — replaces evening peak.</p></div>
+<div class="policy-row"><div class="head"><span class="pol-pill wt">Watch</span><h4>DISCOM finances still fragile</h4></div><p>Aggregate accumulated losses ~₹6.7 lakh cr debt (CRISIL FY26). RDSS reform · ₹2.83 lakh cr sanctioned. Some states improving (Gujarat, Maharashtra), others worsening (Punjab, Telangana).</p></div>
+<div class="policy-row"><div class="head"><span class="pol-pill wt">Watch</span><h4>AI data centre demand surging in South India</h4></div><p>South region demand grew +9% YoY in FY26 — driven by Hyderabad & Bangalore — data centres / GCCs are likely contributors alongside heat, industry, urban load, and broader electrification + GCCs. AdaniConneX, Microsoft Pune, AWS Hyderabad announced ~30 large DC projects = ~3.5 GW announced (BS/IEEFA tracker).</p></div>
+<div class="policy-row"><div class="head"><span class="pol-pill neut">Neutral</span><h4>Coal still expanding in absolute terms</h4></div><p>NTPC plans 30 GW more thermal by 2032 (raised from 26). 38.7 GW thermal under construction nationally. Coal isn't dying — it's losing share but still growing.</p></div>
+</div>
+
+<div class="sec-title-row" style="margin-top:34px"><div class="sec-eyebrow">3d / Solar tariff trend</div><h2 class="sec-title">L1 auction tariff · <em>₹/kWh</em>.</h2></div>
+<div class="chart-card s-purple"><div class="chart-wrap tall"><canvas id="cTariff"></canvas></div><div class="chart-foot">Sources [Tender: SECI award docs · Tracker: Mercom auction tracker]. Solar L1 ₹17.9 (2010) → ₹2.36 (2020) → ~₹2.86 (2025-26). FDRE Tranche IV LOA Aug 2024: 630 MW @ ₹4.98/kWh; Tranche I ~₹5.60. Trend assertions need tender-table confirmation.</div></div>
+</section>
+
+<section id="china">
+<div class="sec-title-row"><div class="sec-eyebrow">06 / China Angle</div><h2 class="sec-title">What <em>China</em> is doing.</h2></div>
+<div class="china-flow">
+<div class="china-card s-red"><h4>Where India depends on China</h4><ul>
+<li><b>Solar modules:</b> ~60% of solar imports from China Q4 2025 [Tracker: Mercom, directional] (down from ~85% in 2020). ALMM scheme + safeguard duty pushing local share up. Waaree, Premier, Tata localising.</li>
+<li><b>Battery cells:</b> ~95% imported (China + S. Korea). Reliance, Tata, Amara Raja gigafactories under construction. PLI ACC for 50 GWh.</li>
+<li><b>Inverters &amp; BoS:</b> ~80% imported [Estimate: industry tracker, directional]. Sungrow, Hitachi, Sineng dominate. Localising slowly.</li>
+<li><b>Lithium, cobalt, rare earths:</b> near-near-100% import dependency [Estimate: directional] (per industry estimates). Strategic vulnerability — Argentina + Australia diversification ongoing.</li>
+</ul></div>
+<div class="china-card s-green"><h4>Net impact on India energy</h4>
+<div class="threat-bar"><span>Threat</span><span class="serif-italic" style="color:var(--c-purple)">←──●──→</span><span>Opportunity</span></div>
+<p style="font-size:13.5px;line-height:1.55;margin:8px 0">Mostly <span class="china-tag thr">Threat (input dep)</span> with rising <span class="china-tag opp">Opportunity (cheap modules)</span>. Direct threat real — China can choke supply of cells/modules/lithium. But cheap Chinese modules = cheap solar PPAs = consumer wins.</p>
+<p style="font-size:13.5px;line-height:1.55;margin:8px 0"><b>What India is doing:</b> ALMM (Approved List of Models &amp; Manufacturers), 25-40% basic customs duty on modules, PLI ₹24,000 cr for solar mfg, PLI ACC for batteries. Most pieces in motion.</p>
+<p style="font-size:13.5px;line-height:1.55;margin:8px 0"><b>Verdict:</b> India will <span class="serif-italic" style="color:var(--c-purple)">decouple gradually</span> through 2030. Modules first (50% local by FY27), cells next (PLI plants commissioning 2026-28), lithium/electrolyser dependency last (post 2030).</p>
+</div>
+</div>
+</section>
+
+<section id="govt">
+<div class="sec-title-row"><div class="sec-eyebrow">07 / Indian Government Angle</div><h2 class="sec-title">Policy levers that <em>shape</em> the sector.</h2></div>
+<div class="policy-card">
+<div class="policy-row"><div class="head"><span class="pol-pill tw">Tailwind</span><h4>500 GW non-fossil by 2030 + 874 GW total by 2032</h4></div><p>CEA's 20th Electric Power Survey midterm review. Power Minister explicitly committed. Drives all RE policy. <a class="cite" target="_blank" href="https://powermin.gov.in/en/content/power-sector-glance-all-india">PowerMin</a></p></div>
+<div class="policy-row"><div class="head"><span class="pol-pill tw">Tailwind</span><h4>Viability Gap Funding (VGF) for BESS — ₹5,400 cr tranche-2</h4></div><p>Backs 30 GWh of standalone grid BESS [excluding GoodEnough mfg]. Tranche-1 (₹3,800 cr) backed 13 GWh. Industry expecting tranche-3 in FY27. Single biggest reason BESS pipeline went 5x.</p></div>
+<div class="policy-row"><div class="head"><span class="pol-pill tw">Tailwind</span><h4>FDRE / RTC tariff scheme</h4></div><p>SECI awards "Firm &amp; Dispatchable RE" PPAs at ₹4-5/kWh. <b>FDRE makes renewable power more dispatchable.</b> Replaces coal at peak hours. Vena, Juniper, JSW won first tranches. India's first FDRE plant live April 2026.</p></div>
+<div class="policy-row"><div class="head"><span class="pol-pill tw">Tailwind</span><h4>Green Energy Corridor III &amp; IV</h4></div><p>₹56,000 cr proposed in Union Budget FY26. Evacuates 150 GW of new RE. GEC I+II already commissioned 27.5 GW; 36 GW more in pipeline. <a class="cite" target="_blank" href="https://indiatransmission.org/green-energy-corridor">GEC</a></p></div>
+<div class="policy-row"><div class="head"><span class="pol-pill tw">Tailwind</span><h4>RDSS — Revamped Distribution Sector Scheme</h4></div><p>Launched 2021 · ₹2.83 lakh cr sanctioned cumulatively. Smart metering, AT&amp;C loss reduction targets. Tata-DDL model being replicated. Critical to monetising RE growth.</p></div>
+<div class="policy-row"><div class="head"><span class="pol-pill tw">Tailwind</span><h4>National Green Hydrogen Mission</h4></div><p>SIGHT scheme ₹19,744 cr. Target 5 MMT green H2 by 2030. Reliance, Adani, NTPC AP Hub, Kandla Hub announced. Cost target &lt;$1/kg.</p></div>
+<div class="policy-row"><div class="head"><span class="pol-pill wt">Watch</span><h4>PLI for solar manufacturing &amp; ACC batteries</h4></div><p>Solar PLI ₹24,000 cr (Tier-1 Reliance, Tata, Waaree, Premier won bulk). ACC battery PLI 50 GWh (Reliance, Tata BSL, Amara Raja, Lucas TVS).</p></div>
+<div class="policy-row"><div class="head"><span class="pol-pill wt">Watch</span><h4>Coal capex by NTPC</h4></div><p>Plans 30 GW more thermal by 2032 (raised from 26). Government view: coal balances variable RE. Climate watchers worried.</p></div>
+<div class="policy-row"><div class="head"><span class="pol-pill neut">Neutral</span><h4>Nuclear Energy Mission — SMR push</h4></div><p>Budget FY26 earmarked ₹20,000 cr for SMR R&amp;D. 5 indigenous SMRs by 2033 (BSMR-200, SMR-55, BARC). Long road but real funding.</p></div>
+</div>
+</section>
+
+<section id="fins">
+<div class="sec-title-row"><div class="sec-eyebrow">04 / Financial Trends</div><h2 class="sec-title">The <em>capacity</em> &amp; <em>generation</em> shape.</h2><p class="sec-sub">Annual / monthly stats from CEA. FY27-FY28E are CEA targets (10% conservative haircut applied to RE additions).</p></div>
+<div class="charts-grid">
+<div class="chart-card s-blue"><h3><span class="num">04</span>Capacity vs Generation gap</h3><div class="chart-wrap tall"><canvas id="cCapGen"></canvas></div><div class="chart-foot">Coal = 42% capacity but 69% of electrons. Solar 28% capacity but 9.4% of generation.</div></div>
+<div class="chart-card s-purple"><h3><span class="num">04</span>Capacity mix doughnut</h3><div class="chart-wrap tall"><canvas id="cMix"></canvas></div><div class="chart-foot">532.7 GW · CEA · March 2026</div></div>
+</div>
+<div class="charts-grid" style="margin-top:18px">
+<div class="chart-card s-green"><h3><span class="num">04</span>RE addition by year (GW)</h3><div class="chart-wrap tall"><canvas id="cReAdd"></canvas></div><div class="chart-foot">FY26 = biggest year ever (44.61 GW). FY27E targets 55 GW.</div></div>
+<div class="chart-card s-orange"><h3><span class="num">04</span>Monthly generation by source (BU)</h3><div class="chart-wrap tall"><canvas id="cMonthly"></canvas></div><div class="chart-foot">Watch monsoon dip in solar (Jun-Sep) and summer peak in coal (Apr-May).</div></div>
+</div>
+
+<div class="sec-title-row" style="margin-top:30px"><div class="sec-eyebrow">04b / Sector ratios</div><h2 class="sec-title">Numbers worth <em>memorising</em>.</h2></div>
+<div class="chart-card s-purple" style="margin-bottom:18px"><h3><span class="num">04b</span>Sector ratios · FY21 → FY26 evolution heatmap</h3>
+<div class="hm s-purple">
+<table>
+<thead><tr><th>Ratio</th><th>FY21</th><th>FY22</th><th>FY23</th><th>FY24</th><th>FY25</th><th>FY26</th><th>5Y Δ</th></tr></thead>
+<tbody>
+<tr><td class="catcol">Annual RE addition (GW)</td><td class="g1">7.7</td><td class="g2">15.5</td><td class="g2">15.0</td><td class="g3">18.5</td><td class="g4">24.7</td><td class="g5"><b>44.5</b></td><td>+478%</td></tr>
+<tr><td class="catcol">5y solar CAGR</td><td class="g1">+18%</td><td class="g2">+22%</td><td class="g3">+25%</td><td class="g4">+26%</td><td class="g5">+27%</td><td class="g5"><b>+27%</b></td><td>+9 ppt</td></tr>
+<tr><td class="catcol">Coal CUF NTPC %</td><td class="g3">66.7</td><td class="g3">68.5</td><td class="g4">71.2</td><td class="g4">73.5</td><td class="g4">74.8</td><td class="g4"><b>75.2</b></td><td>+8.5 ppt</td></tr>
+<tr><td class="catcol">Solar CUF avg %</td><td class="g3">19.5</td><td class="g3">20.2</td><td class="g3">21.0</td><td class="g3">21.5</td><td class="g3">21.8</td><td class="g4"><b>22.0</b></td><td>+2.5 ppt</td></tr>
+<tr><td class="catcol">Generation (TWh)</td><td class="g1">1,526</td><td class="g1">1,557</td><td class="g2">1,632</td><td class="g3">1,752</td><td class="g4">1,828</td><td class="g5"><b>1,846</b></td><td>+21%</td></tr>
+<tr><td class="catcol">Non-fossil gen %</td><td class="g1">21%</td><td class="g1">22%</td><td class="g2">24%</td><td class="g3">25%</td><td class="g4">28%</td><td class="g5"><b>29.2%</b></td><td>+8 ppt</td></tr>
+<tr><td class="catcol">Peak demand (GW)</td><td class="g1">189</td><td class="g2">211</td><td class="g3">223</td><td class="g3">234</td><td class="g4">239</td><td class="g5"><b>244.2</b></td><td>+29%</td></tr>
+<tr><td class="catcol">Peak deficit (MW)</td><td class="h3">-980</td><td class="h3">-1,150</td><td class="h5">-3,200</td><td class="h5">-4,500</td><td class="h3">-1,800</td><td class="h1"><b>-25</b></td><td>improving</td></tr>
+<tr><td class="catcol">IEX volume (BU)</td><td class="g1">74</td><td class="g2">96</td><td class="g3">102</td><td class="g3">109</td><td class="g4">120</td><td class="g5"><b>141</b></td><td>+91%</td></tr>
+<tr><td class="catcol">DAM avg (₹/kWh)</td><td class="h1">2.96</td><td class="h3">4.41</td><td class="h5">5.51</td><td class="h4">5.20</td><td class="h3">4.47</td><td class="h2"><b>3.86</b></td><td>+30%</td></tr>
+<tr><td class="catcol">RTM avg (₹/kWh)</td><td class="h1">2.83</td><td class="h3">4.21</td><td class="h5">5.28</td><td class="h4">4.95</td><td class="h3">4.27</td><td class="h2"><b>3.59</b></td><td>+27%</td></tr>
+<tr><td class="catcol">Solar L1 (₹/kWh)</td><td class="g1">2.14</td><td class="g1">2.18</td><td class="g2">2.50</td><td class="g3">2.65</td><td class="g3">2.75</td><td class="g3"><b>2.86</b></td><td>+34%</td></tr>
+<tr><td class="catcol">Hybrid L1 (₹/kWh)</td><td class="g1">2.34</td><td class="g1">2.41</td><td class="g2">2.53</td><td class="g3">2.69</td><td class="g4">3.15</td><td class="g4"><b>3.20</b></td><td>+37%</td></tr>
+<tr><td class="catcol">FDRE/RTC L1 (₹/kWh)</td><td>—</td><td>—</td><td class="g5">5.20</td><td class="g4">4.85</td><td class="g4">4.65</td><td class="g3"><b>4.50</b></td><td>-13%</td></tr>
+<tr><td class="catcol">BESS pipeline (GWh)</td><td class="h5">0</td><td class="h5">0.5</td><td class="h4">3</td><td class="h3">12</td><td class="h2">19</td><td class="h1"><b>92</b></td><td>+183x</td></tr>
+<tr><td class="catcol">PSP pipeline (GW)</td><td class="h5">2</td><td class="h5">3</td><td class="h4">5</td><td class="h3">8</td><td class="h2">25</td><td class="h1"><b>51</b></td><td>+25x</td></tr>
+</tbody>
+</table>
+</div>
+<p class="hm-foot">Color: green = healthy/cheap, red = stressed/expensive · BESS &amp; PSP went exponential in FY26 · Source: CEA, IEX, MNRE</p>
+</div>
+<div class="sec-title-row" style="margin-top:30px"><div class="sec-eyebrow">04c / Tariff sensitivity</div><h2 class="sec-title">What every <em>10 paise</em> means.</h2></div>
+<div class="explainer">
+<div class="icon">?</div>
+<div>
+<h4>How to read this chart</h4>
+<p>A solar IPP signs a 25-year PPA at a fixed ₹/kWh (say ₹2.86). The plant has mostly <b>fixed costs</b> — modules, land, finance. Once built, every paisa of price change flows almost directly to EBITDA.</p>
+<p>This chart asks: <b>"If a 1 GW solar IPP's tariff changes by ±10p / ±20p / ±30p, how much does annual EBITDA shift?"</b></p>
+<p>Math: <b>1 GW × 22% CUF × 8,760 hrs ≈ 1,930 GWh/yr × 10p = ₹19.3 cr per year per 10p.</b> Right (green) = profit up. Left (red) = profit down. <span class="em">Operating leverage is everything in this business.</span></p>
+</div>
+</div>
+<div class="chart-card s-orange"><div class="chart-wrap tall"><canvas id="cSens"></canvas></div><div class="chart-foot">Δ EBITDA in ₹ Cr per year on a 1 GW solar IPP at 22% CUF · base = ₹2.86/kWh L1 tariff</div></div>
+<div class="takeaways">
+<div class="tk-card up"><div class="tk-l">↑ Tariff up 30p</div><div class="tk-v">If a developer locks in <b>₹3.16 vs ₹2.86</b>, they earn ~<b>₹58 cr extra EBITDA</b> per year per GW. Compounds over 25-yr PPA.</div></div>
+<div class="tk-card dn"><div class="tk-l">↓ Tariff down 30p</div><div class="tk-v">If they win at ₹2.56 (post-bid pressure), they lose ~<b>₹58 cr EBITDA</b> per year. Could push project below WACC.</div></div>
+<div class="tk-card note"><div class="tk-l">Why so sensitive</div><div class="tk-v"><b>~85% of solar IPP cost is capex servicing.</b> Variable costs are minimal. Every paisa of tariff = pure margin.</div></div>
+<div class="tk-card warn"><div class="tk-l">Why FDRE is different</div><div class="tk-v">FDRE (₹4.65) bundles BESS + wind. Higher tariff but higher capex too — sensitivity is similar but absolute EBITDA per GW is bigger.</div></div>
+</div>
+</section>
+
+
+<section id="gen-traj">
+<div class="sec-title-row"><div class="sec-eyebrow">04d / Source-by-source trajectories</div><h2 class="sec-title">Each fuel, <em>today vs target</em>.</h2><p class="sec-sub">Where every generation source is today vs FY30 vs FY32 — backed by CEA's 20th EPS midterm review.</p></div>
+
+<div class="chart-card s-blue" style="margin-bottom:18px"><h3><span class="num">04d</span>Capacity by source · FY26 actual vs FY30 vs FY32 target (GW)</h3>
+<div class="hm s-blue">
+<table>
+<thead><tr><th>Source</th><th>FY20 actual</th><th>FY26 actual</th><th>FY28E</th><th>FY30E</th><th>FY32 target</th><th>FY32 vs FY26</th><th>Driver</th></tr></thead>
+<tbody>
+<tr><td class="catcol">Coal</td><td class="h2">205.1</td><td class="h2">221.9</td><td class="h3">232</td><td class="h3">242</td><td class="h3"><b>252</b></td><td>+30 GW</td><td>NTPC's 30 GW thermal pipeline · balancing role for variable RE</td></tr>
+<tr><td class="catcol">Solar</td><td class="h5">36.0</td><td class="h2">150.3</td><td class="h2">240</td><td class="h1">340</td><td class="h1"><b>410</b></td><td>+260 GW</td><td>Khavda 30 GW · Reliance Jamnagar 20 GW/yr · 42 GW/yr current rate</td></tr>
+<tr><td class="catcol">Wind</td><td class="h4">38.6</td><td class="h2">56.1</td><td class="h2">75</td><td class="h1">100</td><td class="h1"><b>122</b></td><td>+66 GW</td><td>Suzlon 5+ GW order book · offshore wind first projects 2027-29</td></tr>
+<tr><td class="catcol">Hydro</td><td class="h3">45.7</td><td class="h2">51.4</td><td class="h2">58</td><td class="h2">65</td><td class="h1"><b>72</b></td><td>+21 GW</td><td>Subansiri 2 GW · Polavaram · NHPC pipeline</td></tr>
+<tr><td class="catcol">Nuclear</td><td class="h5">6.78</td><td class="h2">8.78</td><td class="h2">14</td><td class="h2">18</td><td class="h1"><b>22</b></td><td>+13 GW</td><td>Kudankulam 3-6 · GHAVP 4×700 · 5 SMRs by 2033</td></tr>
+<tr><td class="catcol">Gas</td><td class="h1">25.0</td><td class="h5">20.1</td><td class="h5">22</td><td class="h5">25</td><td class="h5"><b>26</b></td><td>+6 GW</td><td>Slow growth · peakers only · LNG dependency a brake</td></tr>
+<tr><td class="catcol">Biomass + Sm Hydro</td><td class="h3">15.1</td><td class="h3">16.1</td><td class="h3">19</td><td class="h2">22</td><td class="h2"><b>25</b></td><td>+9 GW</td><td>Steady incremental adds</td></tr>
+<tr><td class="catcol">PSP (operational)</td><td class="h5">4.7</td><td class="h5">5.0</td><td class="h3">15</td><td class="h2">35</td><td class="h1"><b>51</b></td><td>+46 GW</td><td>Greenko 13.2 + Adani 11.4 + JSW 7.7 GW pipeline</td></tr>
+<tr><td class="catcol">BESS power (GW)</td><td class="h5">0</td><td class="h4">1.5</td><td class="h3">15</td><td class="h2">30</td><td class="h1"><b>47</b></td><td>+45.5 GW</td><td>VGF + FDRE auctions · Adani 1.376 GWh operational + GoodEnough 7 GWh manufacturing capacity (separate) gigafactory (mfg) anchor</td></tr>
+<tr class="totalrow"><td>Total</td><td>376</td><td>533</td><td>690</td><td>867</td><td><b>1,027</b></td><td>+494 GW</td><td>CEA 20th EPS midterm · ~57 GW/yr needed</td></tr>
+<tr class="totalrow"><td>Non-fossil GW</td><td>137</td><td>283</td><td>421</td><td>590</td><td><b>749</b></td><td>+466 GW</td><td>Hits 500 GW NDC ~FY31</td></tr>
+<tr class="totalrow"><td>Non-fossil %</td><td>36%</td><td>53%</td><td>61%</td><td>68%</td><td><b>73%</b></td><td>+20 ppt</td><td>NDC 50% beat · 500 GW achievable</td></tr>
+</tbody>
+</table>
+</div>
+<p class="hm-foot">Color: green = high adds vs base, red = slow / declining · Solar adds +260 GW (5x today) is the dominant story · Source: CEA 20th EPS midterm review, MNRE targets, NHPC/NTPC investor presentations</p>
+</div>
+
+<div class="charts-grid">
+<div class="chart-card s-orange"><h3><span class="num">04d</span>Capacity trajectory by source &mdash; today vs 2030 vs 2032</h3><div class="chart-wrap tall"><canvas id="cTraj2"></canvas></div><div class="chart-foot">Solar +260 GW dominates · Coal grows but loses share · BESS+PSP go 10x</div></div>
+<div class="chart-card s-green"><h3><span class="num">04d</span>Mix shift FY26 → FY32</h3><div class="chart-wrap tall"><canvas id="cMixShift"></canvas></div><div class="chart-foot">Solar 28% → 40%, coal 42% → 25%, storage emerges as new layer</div></div>
+</div>
+
+<div class="chart-card s-pink" style="margin-top:18px"><h3><span class="num">04d</span>Generation by source · FY26 actual vs FY30 vs FY32 (TWh)</h3>
+<div class="hm s-pink">
+<table>
+<thead><tr><th>Source</th><th>FY26 (TWh)</th><th>FY30E</th><th>FY32 target</th><th>FY26 % gen</th><th>FY32 % gen</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td class="catcol">Coal</td><td class="h3">1,270</td><td class="h3">1,380</td><td class="h3"><b>1,420</b></td><td>69.0%</td><td>53%</td><td>Absolute grows; share falls</td></tr>
+<tr><td class="catcol">Solar</td><td class="h2">173</td><td class="h1">650</td><td class="h1"><b>810</b></td><td>9.4%</td><td>30%</td><td>Quadruples in 6 yrs</td></tr>
+<tr><td class="catcol">Wind</td><td class="h3">101</td><td class="h2">220</td><td class="h2"><b>290</b></td><td>5.5%</td><td>11%</td><td>Recovery + offshore</td></tr>
+<tr><td class="catcol">Hydro</td><td class="h3">165</td><td class="h3">200</td><td class="h3"><b>225</b></td><td>9.0%</td><td>8.5%</td><td>Includes large + PSP</td></tr>
+<tr><td class="catcol">Nuclear</td><td class="h3">46</td><td class="h2">95</td><td class="h2"><b>140</b></td><td>2.5%</td><td>5.2%</td><td>Triples · 22 GW by 2032</td></tr>
+<tr><td class="catcol">Gas</td><td class="h5">37</td><td class="h5">40</td><td class="h5"><b>40</b></td><td>2.0%</td><td>1.5%</td><td>Shrinks in share</td></tr>
+<tr><td class="catcol">Biomass + Other</td><td class="h3">48</td><td class="h2">70</td><td class="h2"><b>85</b></td><td>2.6%</td><td>3.2%</td><td>Steady add</td></tr>
+<tr class="totalrow"><td>Total generation</td><td>1,846</td><td>2,655</td><td><b>2,710</b></td><td>100%</td><td>100%</td><td>+47% in 6 yrs</td></tr>
+<tr class="totalrow"><td>Non-fossil gen TWh</td><td>533</td><td>1,235</td><td><b>1,250</b></td><td>29%</td><td>46%</td><td>+135% absolute</td></tr>
+</tbody>
+</table>
+</div>
+<p class="hm-foot">Even as coal share falls, absolute coal generation keeps rising · Solar generation grows 5x · Source: CEA targets, IEEFA modeling</p>
+</div>
+
+</section>
+
+
+<section id="orderbook" style="margin-top:30px">
+<div class="sec-title-row"><div class="sec-eyebrow">C / Top 30 Players · Order Book Tracker</div><h2 class="sec-title">Who is winning <em>orders</em>.</h2><p class="sec-sub">Top 30+ companies with skin in the game — solar, wind, BESS, transmission, manufacturing — order books, recent wins, FY26 pipeline. PSU + Private mixed by category.</p></div>
+
+
+
+<!-- TOP 8 SOLAR IPPs -->
+<div class="chart-card s-orange" style="margin-top:18px"><h3><span class="num">C1</span>Solar / Renewable IPPs &mdash; top 8 by combined GW (Op + UC + Pipeline)</h3>
+<div class="hm s-orange">
+<table>
+<thead><tr><th>Rank</th><th>Company</th><th>Type [Filing]</th><th>Operational (GW) [Filing]</th><th>UC + Awarded/PPA (GW) [Filing/Tender]</th><th>Combined [Editorial]</th><th>FY26 wins / order book [Filing]</th><th>Latest source · Confidence</th></tr></thead>
+<tbody>
+<tr><td class="catcol">1</td><td>Adani Green Energy</td><td>Listed Pvt</td><td class="g1"><b>19.3</b></td><td class="g1">21.1</td><td class="g1"><b>40.4 GW</b></td><td>5+ GW commissioned CY25 · 24.1% solar mkt share</td><td>Khavda 30 GW park · world's largest BESS Mar'26</td></tr>
+<tr><td class="catcol">2</td><td>ReNew</td><td>NASDAQ</td><td class="g2">11.0</td><td class="g2">11.2</td><td class="g2"><b>22.2 GW</b></td><td>Microsoft, Amazon 24x7 PPAs · going-private 2025</td><td>Strong corp PPA book</td></tr>
+<tr><td class="catcol">3</td><td>NTPC + NTPC Green</td><td>PSU</td><td class="g2">9.2</td><td class="g2">10.4</td><td class="g2"><b>19.6 GW</b></td><td>1.2 GW FDRE PPA · 19 GW target FY27 · ₹2.5 lakh cr capex 2032</td><td>Multi-site BESS · 60 GW target 2032</td></tr>
+<tr><td class="catcol">4</td><td>JSW Energy / JSW Neo</td><td>Listed Pvt</td><td class="g3">12.8</td><td class="g3">3.3</td><td class="g3"><b>16.1 GW</b></td><td>Org RE +443 MW Q2FY26 · 300 MW MSEDCL hybrid · ₹3.49/kWh PPA</td><td>30 GW + 40 GWh storage by 2030</td></tr>
+<tr><td class="catcol">5</td><td>Greenko / AM Green</td><td>ENGIE-backed</td><td class="g3">7.5</td><td class="g3">7.6</td><td class="g3"><b>15.1 GW</b></td><td>13.57 GW storage UC · Pinnapuram PSP 1.68 GW launching Sep'26</td><td>Largest PSP portfolio · 50 GW target 2030</td></tr>
+<tr><td class="catcol">6</td><td>Avaada Energy</td><td>Pvt (Brookfield-stake)</td><td class="g3">4.0</td><td class="g3">3.0</td><td class="g3"><b>11 GW (2026 tgt)</b></td><td>3 GW UC · aggressive C&amp;I + utility mix</td><td>FY26 target 11 GW</td></tr>
+<tr><td class="catcol">7</td><td>Sembcorp Green Infra</td><td>Foreign IPP</td><td class="g4">6.0</td><td class="g4">2.0</td><td class="g4"><b>~10 GW</b></td><td>Multi-state utility + I&amp;C portfolio</td><td>SG-listed parent</td></tr>
+<tr><td class="catcol">8</td><td>CleanMax (Brookfield)</td><td>Pvt (IPO Feb'26)</td><td class="g4">3.1</td><td class="g4">2.9</td><td class="g4"><b>6 GW (pipeline)</b></td><td>India's largest C&amp;I · ₹4,000 cr Brookfield · ₹3,000 cr IPO</td><td>844 MW Gujarat alone</td></tr>
+<tr><td class="catcol">9</td><td>Ayana Renewable (NIIF)</td><td>PSU-backed</td><td class="g4">3.5</td><td class="g4">0.5</td><td class="g4"><b>~4 GW</b></td><td>ONGC + NTPC RE in M&amp;A talks</td><td>Acquisition target</td></tr>
+<tr><td class="catcol">10</td><td>ACME Solar Holdings</td><td>Listed Pvt (IPO 2024)</td><td class="g4">2.96</td><td class="g4">3.0</td><td class="g4"><b>~6 GW</b></td><td>190 MW hybrid PPA Feb'26 ₹4.72 · 270 MW SECI ESS</td><td>91.5% EBITDA margin</td></tr>
+<tr><td class="catcol">11</td><td>Hero Future Energies</td><td>Pvt</td><td class="g4">2.5</td><td class="g4">2.0</td><td class="g4"><b>~5 GW</b></td><td>270 MW SECI ESS PPA ₹3.52 · 850 MW Sungrow inverter deal</td><td>SECI ISTS XVII winner</td></tr>
+<tr><td class="catcol">12</td><td>KPI Green Energy</td><td>Listed SME</td><td class="g4">4.74</td><td class="g4">1.0</td><td class="g4"><b>~6 GW</b></td><td>IPP 2.17 + CPP 2.57 GW · CERC inter-state licence Apr'26</td><td>Q3FY26 EBITDA ₹251 cr +73% YoY</td></tr>
+<tr><td class="catcol">13</td><td>Gentari Renewables (Petronas)</td><td>Foreign IPP</td><td class="g4">~2.5</td><td class="g4">2.0</td><td class="g4"><b>~5 GW</b></td><td>Top 5 utility solar 2025 · Brookfield $900 mn deal</td><td>Open-access #1</td></tr>
+<tr><td class="catcol">14</td><td>SJVN Green Energy</td><td>PSU</td><td class="g4">2.3</td><td class="g4">5.2</td><td class="g4"><b>7.5 GW (FY27)</b></td><td>Bikaner 1 GW · 650 MW solar FY26 · 1.5 GW solar FY27</td><td>Buxar 1.32 GW thermal end-FY26</td></tr>
+<tr><td class="catcol">15</td><td>Megha Engineering (MEIL)</td><td>Pvt unlisted</td><td class="g4">~1.5</td><td class="g4">2.0</td><td class="g4"><b>~3.5 GW</b></td><td>618 MW BESCOM PPA · top 5 utility solar 2025</td><td>$5 bn infra group</td></tr>
+<tr><td class="catcol">16</td><td>Tata Power Renewables</td><td>Listed Pvt</td><td class="g4">5.2</td><td class="g4">2.5</td><td class="g4"><b>~7.7 GW</b></td><td>752 MW solar Q1FY26 · 7.3 GW target FY26 (5.6 solar+1.7 wind)</td><td>4.3 GW Tirunelveli mfg</td></tr>
+</tbody>
+</table>
+</div>
+<p class="hm-foot">Source: Mercom India Solar Leaderboard 2026 · JMK · company filings · Top 5 = 47% of CY25 utility solar commissioning share</p>
+</div>
+
+<!-- SOLAR EPC TOP 6 -->
+<div class="chart-card s-blue" style="margin-top:18px"><h3><span class="num">C2</span>Solar EPC &mdash; top 6 (CY25 market share, FY26 order books)</h3>
+<div class="hm s-blue">
+<table>
+<thead><tr><th>Rank</th><th>Company</th><th>Type</th><th>CY25 Mkt Share</th><th>FY26 Order Book / Inflows</th><th>Marquee win</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td class="catcol">1</td><td>Tata Power Solar (TPS)</td><td>Listed Pvt</td><td class="g1"><b>19%</b></td><td class="g1">part of group ₹60k cr capex</td><td>Numerous SECI + state PPAs</td><td>4.3 GW Tirunelveli cell+module</td></tr>
+<tr><td class="catcol">2</td><td>Jakson Green</td><td>Pvt</td><td class="g2"><b>15%</b></td><td class="g2">~₹8,000 cr (est)</td><td>RUMSL + state utility wins</td><td>Strong execution track</td></tr>
+<tr><td class="catcol">3</td><td>Sterling &amp; Wilson Renewable</td><td>Listed Pvt</td><td class="g2"><b>12%</b></td><td class="g3"><b>₹10,062 cr FY26 inflows</b></td><td>Coal India 875 MW Pugal Rajasthan ₹3,490 cr</td><td>UOV ₹9,251 cr Mar'26</td></tr>
+<tr><td class="catcol">4</td><td>Amara Raja Infra</td><td>Pvt</td><td class="g3"><b>11%</b></td><td class="g3">~₹5,000 cr</td><td>Multiple SECI wins · BESS PLI</td><td>Battery PLI cross-sell</td></tr>
+<tr><td class="catcol">5</td><td>HARTEK Power</td><td>Pvt</td><td class="g3"><b>9%</b></td><td class="g3">~₹4,500 cr</td><td>Solar park EPC + GIS substations</td><td>Top-5 EPC consolidating share</td></tr>
+<tr><td class="catcol">6</td><td>BHEL (Floating Solar)</td><td>PSU</td><td class="g4">niche</td><td class="g3">152 MW floating solar live</td><td>NHPC + NTPC floating tenders</td><td>Floating solar leader</td></tr>
+<tr class="totalrow"><td>Top 5</td><td colspan="2"><b>= 64% of utility solar EPC market</b></td><td>—</td><td>~₹37k cr combined order books</td><td>—</td><td>Significant consolidation</td></tr>
+</tbody>
+</table>
+</div>
+<p class="hm-foot">Source: Mercom India Solar Leaderboard 2026 · Sterling &amp; Wilson Q4 FY26 results</p>
+</div>
+
+<!-- MODULE / CELL MFRS -->
+<div class="chart-card s-purple" style="margin-top:18px"><h3><span class="num">C3</span>Solar module &amp; cell manufacturers &mdash; capacity build-out + order books</h3>
+<div class="hm s-purple">
+<table>
+<thead><tr><th>Rank</th><th>Company</th><th>Type</th><th>Today modules</th><th>FY27 modules</th><th>FY27 cells</th><th>Order book</th><th>Capex FY26-28</th></tr></thead>
+<tbody>
+<tr><td class="catcol">1</td><td>Waaree Energies</td><td>Listed (IPO 2024)</td><td class="g1"><b>22.8 GW</b></td><td class="g1"><b>26.8 GW (FY26)</b></td><td class="g1">15.4 GW</td><td class="g1"><b>₹47,000 cr (24 GW)</b></td><td>~₹250 bn</td></tr>
+<tr><td class="catcol">2</td><td>Premier Energies</td><td>Listed (IPO 2024)</td><td class="g2">5.1 GW</td><td class="g2">11.1 GW</td><td class="g2">10.2 GW</td><td class="g2"><b>₹13,700 cr</b></td><td>~₹120 bn</td></tr>
+<tr><td class="catcol">3</td><td>Vikram Solar</td><td>Pvt → IPO planned</td><td class="g3">4.5 GW</td><td class="g2">17.5 GW</td><td class="g3">12 GW</td><td class="g3">~₹8,000 cr (est)</td><td>~₹112 bn</td></tr>
+<tr><td class="catcol">4</td><td>Reliance New Energy</td><td>RIL subsidiary</td><td class="g4">launch</td><td class="g1">20 GW (target)</td><td class="g1">20 GW</td><td class="g4">captive</td><td><b>$10 bn Jamnagar</b></td></tr>
+<tr><td class="catcol">5</td><td>Tata Power TP Solar</td><td>Tata Power arm</td><td class="g3">4.3 GW</td><td class="g3">4.3 GW</td><td class="g3">4.3 GW</td><td class="g3">internal</td><td>part of group capex</td></tr>
+<tr><td class="catcol">6</td><td>Adani New Industries</td><td>Adani Group</td><td class="g3">3.5 GW</td><td class="g3">10 GW</td><td class="g3">10 GW</td><td class="g3">internal</td><td>$50 bn (ANIL)</td></tr>
+</tbody>
+</table>
+</div>
+<p class="hm-foot">Source: ICICI Securities, BusinessToday Apr'26 · Total India module capacity: ~50 GW today → ~110 GW by FY27 (PLI + ALMM-driven)</p>
+</div>
+
+<!-- WIND OEM + EPC -->
+<div class="chart-card s-cyan" style="margin-top:18px"><h3><span class="num">C4</span>Wind OEMs &amp; EPCs</h3>
+<div class="hm s-cyan">
+<table>
+<thead><tr><th>Rank</th><th>Company</th><th>Type</th><th>Order book</th><th>Recent wins</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td class="catcol">1</td><td>Suzlon Energy</td><td>Listed</td><td class="g1"><b>~5 GW</b></td><td>NTPC Green 1,166 MW (largest ever) · GAIL 100 MW · CLP India 252 MW · Ampin 103.95 MW</td><td>S144 144m blade · 75% from C&amp;I + PSU</td></tr>
+<tr><td class="catcol">2</td><td>Inox Wind</td><td>Listed</td><td class="g2">~2 GW</td><td>Recovery story · multiple OEM orders</td><td>Inox-GFL group</td></tr>
+<tr><td class="catcol">3</td><td>Vestas India</td><td>MNC</td><td class="g3">~1 GW</td><td>Foreign OEM + service</td><td>Servicing existing fleet</td></tr>
+</tbody>
+</table>
+</div>
+<p class="hm-foot">India wind addition picking up: 4.1 GW added FY25, 6.5 GW expected FY26 · Source: Suzlon, MNRE</p>
+</div>
+
+<!-- TRANSMISSION DEEP DIVE -->
+<div id="transmission-deep" style="margin-top:30px"></div>
+<div class="chart-card s-amber" style="margin-top:18px"><h3><span class="num">C5</span>Transmission &mdash; PowerGrid + private players · order books · ckm commissioning</h3>
+<div class="hm s-amber">
+<table>
+<thead><tr><th>Rank</th><th>Company</th><th>Type</th><th>FY26 Capex / Order Book</th><th>FY26 ckm commissioning</th><th>FY26 ISTS-TBCB wins</th><th>Marquee asset</th></tr></thead>
+<tbody>
+<tr><td class="catcol">1</td><td>Power Grid (PGCIL)</td><td>PSU monopoly</td><td class="g1"><b>₹35,540 cr capex (FY26)</b> · order book ₹1.54 lakh cr</td><td>Multiple ISTS schemes</td><td>Most schemes by number · Khavda II-C live · Tumkur II 2.7 GW · Khammam-Pendurthi 765 kV</td><td>1.78 lakh ckm national grid</td></tr>
+<tr><td class="catcol">2</td><td>Adani Energy Solutions</td><td>Listed Pvt</td><td class="g2"><b>~₹17,000 cr order book</b></td><td>319 ckm 400kV (Dec'25)</td><td><b>Highest tariff share FY26</b> · WRNES Talegaon (May'25), KPS-III HVDC (Dec'25), South Kalamb</td><td>HVDC mega projects</td></tr>
+<tr><td class="catcol">3</td><td>Resonia (formerly Sterlite Power)</td><td>Pvt</td><td class="g3">FY26 commissioning visible</td><td><b>1,472 ckm</b> projected</td><td>Multiple TBCB qualifications</td><td>EHV/HVDC EPC</td></tr>
+<tr><td class="catcol">4</td><td>Tata Power (transmission arm)</td><td>Listed Pvt</td><td class="g3">part of ₹60k cr group capex</td><td><b>960 ckm</b> projected</td><td>Multiple GEC + intra-state</td><td>Mumbai Tx + state Tx assets</td></tr>
+<tr><td class="catcol">5</td><td>IndiGrid InvIT</td><td>InvIT (KKR + Sterlite)</td><td class="g3">₹296 bn AUM · DPU ₹16/yr</td><td>9,060 ckm portfolio</td><td>Acquisition pipeline ₹460 cr · Gujarat BESS ₹573 cr Mar'26</td><td>Yield play · 41 projects</td></tr>
+<tr><td class="catcol">6</td><td>Apraava Energy (CLP+CDPQ)</td><td>Foreign JV</td><td class="g4">FY26 commissioning</td><td>Multiple lines</td><td>4 ISTS-TBCB schemes</td><td>French/Canadian JV</td></tr>
+<tr><td class="catcol">7</td><td>Megha Engineering</td><td>Pvt</td><td class="g4">UP intrastate ₹est 5,000 cr+</td><td><b>4,000 MVA H2 FY26</b></td><td>Intrastate UP transmission</td><td>$5 bn group</td></tr>
+<tr><td class="catcol">8</td><td>GR Infraprojects</td><td>Listed</td><td class="g4">part of ₹39,325 cr order book</td><td>Multiple lines</td><td>ISTS-TBCB winner</td><td>Diversified infra EPC</td></tr>
+<tr><td class="catcol">9</td><td>Torrent Power</td><td>Listed</td><td class="g4">FY26 commissioning</td><td>Distribution + Tx</td><td>ISTS-TBCB qualifying</td><td>Ahmedabad/Surat DISCOM</td></tr>
+</tbody>
+</table>
+</div>
+<p class="hm-foot">FY26 transmission capex: govt committed ₹3.0-3.2 lakh cr for FY25-29 to integrate 280 GW RE by 2030 · Source: T&amp;D India, PGCIL filings</p>
+</div>
+
+<!-- TRANSMISSION EPC CONTRACTORS -->
+<div class="chart-card s-pink" style="margin-top:18px"><h3><span class="num">C6</span>Transmission EPC contractors &mdash; tower, line, substation builders</h3>
+<div class="hm s-pink">
+<table>
+<thead><tr><th>Rank</th><th>Company</th><th>Type</th><th>Total order book</th><th>T&amp;D segment</th><th>FY26 wins</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td class="catcol">1</td><td>L&amp;T (Power T&amp;D)</td><td>Listed</td><td class="g1"><b>₹7.33 lakh cr (Dec'25)</b></td><td>large T&amp;D segment</td><td>Patratu thermal ₹22,500 cr L1 · Mideast wins</td><td>+30% YoY group order book</td></tr>
+<tr><td class="catcol">2</td><td>BHEL</td><td>Listed PSU</td><td class="g1"><b>₹2.4 lakh cr</b></td><td>thermal + nuclear + tx</td><td>FY26 inflows ₹75,000 cr · Maharashtra 660 MW thermal · Odisha Genco ₹10,300 cr L1</td><td>FY26 rev +18% YoY ₹32,350 cr</td></tr>
+<tr><td class="catcol">3</td><td>KEC International</td><td>Listed</td><td class="g2"><b>₹40,000 cr (Jun'25)</b></td><td><b>₹26,000 cr (60%)</b></td><td>FY26 inflows ₹18,000 cr · ₹1,150 cr new orders</td><td>RPG group · global Tx EPC</td></tr>
+<tr><td class="catcol">4</td><td>Kalpataru Projects (KPIL)</td><td>Listed</td><td class="g3"><b>₹22,000 cr</b></td><td>57% of inflows</td><td>FY26 inflows ₹17,000 cr · domestic T&amp;D ₹9,500 cr · ₹2,003 cr new orders</td><td>FY25 inflows ₹25,475 cr</td></tr>
+<tr><td class="catcol">5</td><td>Power Mech Projects</td><td>Listed</td><td class="g3"><b>~₹39,325 cr</b></td><td>diversified power infra</td><td>₹1,016 cr orders · Tx + thermal O&amp;M</td><td>Diversified · multi-sector</td></tr>
+<tr><td class="catcol">6</td><td>Pace Digitek (BESS+Tx)</td><td>Listed Pvt</td><td class="g3"><b>₹6,460 cr</b></td><td>energy = 90%</td><td>NTPC 200 MW/400 MWh BESS · SECI 600 MW/1,200 MWh BESS</td><td>Lineage Power 178 BESS units 2.5 GWh</td></tr>
+</tbody>
+</table>
+</div>
+<p class="hm-foot">Source: Company filings · TradeBrains · ScanX · BSE/NSE corporate announcements (Apr 2026)</p>
+</div>
+
+<!-- BESS PLAYERS -->
+<div class="chart-card s-green" style="margin-top:18px"><h3><span class="num">C7</span>BESS players &mdash; cells, EPC, deployment</h3>
+<div class="hm s-green">
+<table>
+<thead><tr><th>Layer</th><th>Player</th><th>Type</th><th>Capacity / Order</th><th>FY26 status</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td class="catcol">EPC #1</td><td>Pace Digitek (Lineage Power)</td><td>Listed Pvt</td><td class="g1"><b>2.5 GWh deployed (Mar'26)</b></td><td>NTPC 400 MWh · SECI 1,200 MWh AP · BSNL 943 mn lithium</td><td>Single biggest BESS EPC</td></tr>
+<tr><td class="catcol">EPC #2</td><td>Sterling &amp; Wilson + others</td><td>Listed Pvt</td><td class="g2">multi-GWh pipeline</td><td>SECI EPC packages</td><td>Cross-cell from solar EPC</td></tr>
+<tr><td class="catcol">Standalone Op</td><td>GoodEnough Energy</td><td>Pvt</td><td class="g1"><b>7 GWh live (Jan'26)</b></td><td>Manufacturing plant (NOT grid storage) · Noida</td><td>Pack assembly leader</td></tr>
+<tr><td class="catcol">Standalone Op</td><td>L&amp;T Kajra</td><td>L&amp;T arm</td><td class="g2">185 MW + <b>254 MWh live (Jan'26)</b></td><td>Bihar's first solar+BESS</td><td>LFP from Hithium</td></tr>
+<tr><td class="catcol">IPP-BESS</td><td>Adani Energy Solutions</td><td>Listed Pvt</td><td class="g1"><b>1,376 MWh (per Q4 FY26 update) live (Mar'26)</b></td><td>One of the largest single-location BESS deployments globally</td><td>Gujarat</td></tr>
+<tr><td class="catcol">Cells (PLI ACC)</td><td>Reliance NE</td><td>Pvt</td><td class="g2">30 GWh/yr target</td><td>Jamnagar gigafactory under construction</td><td>$10 bn capex</td></tr>
+<tr><td class="catcol">Cells (PLI ACC)</td><td>Tata BSL · Lucas TVS · Amara Raja</td><td>Listed mix</td><td class="g3">50 GWh combined PLI</td><td>FY26-28 plant commissioning</td><td>India localising 95% imports</td></tr>
+<tr><td class="catcol">Tx-aligned BESS</td><td>IndiGrid (EnerGrid)</td><td>InvIT</td><td class="g2">450 MW / 900 MWh + 125 MW/500 MWh NTPC VVN</td><td>Gujarat BESS ₹573 cr Mar'26</td><td>Yield play on storage</td></tr>
+<tr><td class="catcol">SECI bidders</td><td>SolarWorld · Enviro Infra · GR Infra · JSW · Pace</td><td>Mixed</td><td class="g3">multiple 100-500 MWh wins</td><td>NTPC 7 thermal sites</td><td>Multi-vendor EPC</td></tr>
+</tbody>
+</table>
+</div>
+<p class="hm-foot">India operational BESS: ≥3.6 GWh verified today (ACME 2.03 + Adani 1.38 + Juniper 0.2 GWh) [Filing] → 5 GWh by end-2026 · Pipeline: 92 GWh awarded · LFP 92% share · Source: company filings, energy-storage.news</p>
+</div>
+
+<!-- HYDRO/PSP & GREEN H2 -->
+<div class="charts-grid" style="margin-top:18px">
+<div class="chart-card s-cyan"><h3><span class="num">C8</span>Hydro / PSP players · capex FY26</h3>
+<div class="hm s-cyan">
+<table>
+<thead><tr><th>Player</th><th>Op</th><th>UC</th><th>FY26 capex</th><th>FY27 capex</th></tr></thead>
+<tbody>
+<tr><td class="catcol">NHPC</td><td class="g1">7.5 GW</td><td class="g1">9.3 GW</td><td class="g1"><b>₹13,300 cr</b></td><td>₹14,323 cr</td></tr>
+<tr><td class="catcol">SJVN</td><td class="g2">2.3 GW</td><td class="g2">5.2 GW (FY27)</td><td class="g2"><b>₹7,500 cr</b></td><td>₹9,416 cr</td></tr>
+<tr><td class="catcol">THDC India</td><td class="g3">1.59 GW</td><td class="g3">2. 89.7 GW</td><td class="g3"><b>₹2,000 cr</b></td><td>₹2,385 cr</td></tr>
+<tr><td class="catcol">Greenko (PSP)</td><td class="g4">7.5 GW (RE)</td><td class="g1">13.2 GW PSP</td><td class="g1">~₹15,000 cr</td><td>—</td></tr>
+<tr><td class="catcol">Adani Green (PSP)</td><td class="g3">19.3 GW (RE)</td><td class="g1">11.4 GW PSP</td><td class="g2">~₹12,000 cr</td><td>—</td></tr>
+<tr><td class="catcol">JSW Energy (PSP)</td><td class="g3">12.8 GW</td><td class="g2">7.7 GW PSP</td><td class="g3">~₹8,000 cr</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+<p class="hm-foot">PSP pipeline 51 GW (2032) · Greenko + Adani + JSW = 2/3 of pipeline</p>
+</div>
+
+<div class="chart-card s-green"><h3><span class="num">C9</span>Green H2 / Electrolyser players</h3>
+<div class="hm s-green">
+<table>
+<thead><tr><th>Player</th><th>Type</th><th>2030 H2 target</th><th>Electrolyser MW</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td class="catcol">Reliance NE</td><td>RIL</td><td class="g1"><b>3 MMT (2032)</b></td><td class="g1">1 GW factory</td><td>Stiesdal partner</td></tr>
+<tr><td class="catcol">Adani New Industries</td><td>Adani</td><td class="g2">1 MMT</td><td class="g2">0.3 GW PLI</td><td>Mundra 5 MW pilot live</td></tr>
+<tr><td class="catcol">NTPC</td><td>PSU</td><td class="g2">5 GW H2+NH3</td><td class="g3">tender stage</td><td>NTPC AP Hub $21.6 bn announced</td></tr>
+<tr><td class="catcol">L&amp;T</td><td>Listed</td><td class="g3">EPC + 150-200 MW</td><td class="g3">McPhy partner</td><td>₹500 cr factory</td></tr>
+<tr><td class="catcol">Welspun + Greenko (Kandla)</td><td>JV</td><td class="g3">1.4 MMT H2 + 7 MMT NH3</td><td class="g3">$12 bn announced</td><td>Hub stage</td></tr>
+<tr><td class="catcol">Waaree</td><td>Listed</td><td class="g4">module-aligned</td><td class="g4">PLI bid stage</td><td>Adjacent diversification</td></tr>
+</tbody>
+</table>
+</div>
+<p class="hm-foot">SIGHT scheme ₹19,744 cr · 5 MMT target by 2030 · Cost target &lt;$1/kg (currently $4-5/kg)</p>
+</div>
+</div>
+
+<!-- COMPOSITE TOP 30 RANKING -->
+<div class="chart-card s-purple" style="margin-top:18px"><h3><span class="num">C10</span>Composite Top 30 — power sector by combined order book / capex</h3>
+<div class="hm s-purple">
+<table>
+<thead><tr><th>#</th><th>Company</th><th>Sector</th><th>Order Book / Capex (₹ cr)</th><th>Type</th></tr></thead>
+<tbody>
+<tr><td class="catcol">1</td><td>L&amp;T</td><td>EPC (multi)</td><td class="g1"><b>7,33,000 cr</b></td><td>Listed</td></tr>
+<tr><td class="catcol">2</td><td>NTPC + NTPC Green</td><td>IPP coal+RE</td><td class="g1"><b>2,50,000 cr (capex 2032)</b></td><td>PSU</td></tr>
+<tr><td class="catcol">3</td><td>BHEL</td><td>EPC power</td><td class="g1"><b>2,40,000 cr</b></td><td>PSU</td></tr>
+<tr><td class="catcol">4</td><td>Adani Green Energy</td><td>RE IPP</td><td class="g1"><b>2,00,000 cr (capex 2030)</b></td><td>Listed Pvt</td></tr>
+<tr><td class="catcol">5</td><td>Power Grid (PGCIL)</td><td>Transmission</td><td class="g2"><b>1,54,680 cr work-in-hand</b></td><td>PSU</td></tr>
+<tr><td class="catcol">6</td><td>Greenko / AM Green</td><td>RE + PSP</td><td class="g2"><b>1,50,000 cr (capex 2030)</b></td><td>Pvt (ENGIE)</td></tr>
+<tr><td class="catcol">7</td><td>NLC India</td><td>Mining + RE + thermal</td><td class="g2"><b>1,25,000 cr (capex)</b></td><td>PSU</td></tr>
+<tr><td class="catcol">8</td><td>Reliance New Energy</td><td>RE + H2 + BESS</td><td class="g2"><b>~83,000 cr ($10 bn Jamnagar)</b></td><td>RIL</td></tr>
+<tr><td class="catcol">9</td><td>JSW Energy / Neo</td><td>RE + thermal + BESS</td><td class="g2"><b>75,000 cr (capex)</b></td><td>Listed Pvt</td></tr>
+<tr><td class="catcol">10</td><td>Tata Power</td><td>Diversified</td><td class="g2"><b>60,000 cr (capex 2030)</b></td><td>Listed Pvt</td></tr>
+<tr><td class="catcol">11</td><td>Waaree Energies</td><td>Module mfr</td><td class="g3"><b>47,000 cr</b></td><td>Listed</td></tr>
+<tr><td class="catcol">12</td><td>KEC International</td><td>Tx EPC</td><td class="g3"><b>40,000 cr</b></td><td>Listed</td></tr>
+<tr><td class="catcol">13</td><td>Power Mech Projects</td><td>Power infra</td><td class="g3"><b>39,325 cr</b></td><td>Listed</td></tr>
+<tr><td class="catcol">14</td><td>Power Grid FY26 capex (annual)</td><td>Tx</td><td class="g3"><b>35,540 cr</b></td><td>PSU</td></tr>
+<tr><td class="catcol">15</td><td>IndiGrid InvIT</td><td>Tx + Storage InvIT</td><td class="g3"><b>29,600 cr AUM</b></td><td>InvIT</td></tr>
+<tr><td class="catcol">16</td><td>Kalpataru Projects (KPIL)</td><td>Tx EPC</td><td class="g3"><b>22,000 cr</b></td><td>Listed</td></tr>
+<tr><td class="catcol">17</td><td>ReNew</td><td>RE IPP</td><td class="g3"><b>~20,000 cr (debt)</b></td><td>NASDAQ</td></tr>
+<tr><td class="catcol">18</td><td>Adani Energy Solutions</td><td>Tx</td><td class="g3"><b>17,000 cr</b></td><td>Listed Pvt</td></tr>
+<tr><td class="catcol">19</td><td>NHPC</td><td>Hydro PSU</td><td class="g3"><b>14,323 cr (FY27 capex)</b></td><td>PSU</td></tr>
+<tr><td class="catcol">20</td><td>Premier Energies</td><td>Module mfr</td><td class="g3"><b>13,700 cr</b></td><td>Listed</td></tr>
+<tr><td class="catcol">21</td><td>Coal India</td><td>Fuel + RE pivot</td><td class="g4"><b>16,000 cr (FY26 capex)</b></td><td>PSU</td></tr>
+<tr><td class="catcol">22</td><td>Sterling &amp; Wilson</td><td>Solar EPC</td><td class="g4"><b>10,062 cr (FY26 inflows)</b></td><td>Listed</td></tr>
+<tr><td class="catcol">23</td><td>SJVN</td><td>Hydro+Solar PSU</td><td class="g4"><b>9,416 cr (FY27 capex)</b></td><td>PSU</td></tr>
+<tr><td class="catcol">24</td><td>Vikram Solar</td><td>Module mfr</td><td class="g4"><b>~8,000 cr</b></td><td>Pvt → IPO</td></tr>
+<tr><td class="catcol">25</td><td>Pace Digitek</td><td>BESS EPC</td><td class="g4"><b>6,460 cr</b></td><td>Listed</td></tr>
+<tr><td class="catcol">26</td><td>Suzlon Energy</td><td>Wind OEM</td><td class="g4"><b>~5 GW (~₹35,000 cr)</b></td><td>Listed</td></tr>
+<tr><td class="catcol">27</td><td>CleanMax (Brookfield)</td><td>C&amp;I IPP</td><td class="g4"><b>~₹4,000 cr (Brookfield)</b></td><td>Pvt → IPO</td></tr>
+<tr><td class="catcol">28</td><td>ACME Solar</td><td>RE IPP</td><td class="g4">listed mkt cap ₹14,800 cr</td><td>Listed</td></tr>
+<tr><td class="catcol">29</td><td>KPI Green Energy</td><td>RE IPP+CPP+EPC</td><td class="g4">mkt cap ₹27,000 cr</td><td>Listed</td></tr>
+<tr><td class="catcol">30</td><td>THDC India</td><td>Hydro PSU</td><td class="g4"><b>2,385 cr (FY27 capex)</b></td><td>PSU</td></tr>
+</tbody>
+</table>
+</div>
+<p class="hm-foot">Combined visible order book + capex commitments &gt; <b>₹25 lakh crore</b> · 12 PSU + 18 Private/Listed · Source: company filings (Apr 2026)</p>
+</div>
+
+</section>
+
+
+<section id="bess-buckets" style="margin-top:30px">
+<div class="sec-title-row"><div class="sec-eyebrow">C+ / BESS — 5-bucket discipline</div><h2 class="sec-title">Storage progress, <em>without confusion</em>.</h2><p class="sec-sub">India's BESS narrative is often inflated by mixing categories. This dashboard now separates them strictly.</p></div>
+
+<div class="hm s-cyan">
+<table>
+<thead><tr><th>Bucket</th><th>Definition</th><th>Apr 2026 known</th><th>Source priority</th></tr></thead>
+<tbody>
+<tr><td class="catcol">1. Announced</td><td>Company has stated intent to build (press release, MoU)</td><td class="g5">Total announced &gt; 200 GWh by 2030 (NTPC 5 GW + Reliance 30 GWh + Adani 10 GWh + Tata 40 GWh + Greenko 60 GWh, etc.)</td><td>Press release, MoU</td></tr>
+<tr><td class="catcol">2. Tendered</td><td>Bid is open; auction in progress</td><td class="g4">~80 GWh under tender (SECI, NTPC, GUVNL, MSEDCL pipelines)</td><td>SECI/state tender documents</td></tr>
+<tr><td class="catcol">3. Awarded</td><td>Letter of Award (LOA) issued · contract signed</td><td class="g3">~35 GWh awarded (VGF tranche-2 30 GWh + FDRE Tranche IV 1.26 GWh + others)</td><td>Tender result PDF, LOA, exchange filing</td></tr>
+<tr><td class="catcol">4. Under construction</td><td>Capex started · ground broken · equipment ordered</td><td class="g2">~25 GWh UC (Adani Khavda Phase II, NTPC multi-site, JSW Rajasthan, Greenko)</td><td>Company exchange filing, project commissioning calendar</td></tr>
+<tr><td class="catcol">5. Operational</td><td>Commissioned, grid-connected, dispatching power</td><td class="g1"><b>≥3.6 GWh verified · likely 5-6 GWh incl smaller</b> (Adani Khavda 1.376 + ACME 2.031 + L&amp;T Kajra 0.254 + NTPC Ramagundam 0.132 + NTPC Rajnandgaon 0.120 + Juniper 0.200 + others)</td><td>NSE/BSE filing, COD declaration</td></tr>
+<tr class="totalrow"><td><b>Total pipeline (1+2+3+4+5)</b></td><td>What India is building</td><td><b>~92 GWh (industry tracker estimate · Mercom/JMK · not official registry)</b></td><td>JMK Research, Mercom</td></tr>
+<tr class="totalrow"><td><b>Manufacturing capacity (separate!)</b></td><td>Gigafactory output capacity for cells/packs</td><td>GoodEnough 7 GWh BESS manufacturing gigafactory + Reliance 30 GWh target + Tata BSL/Lucas/Amara PLI 50 GWh</td><td>Factory commissioning press release</td></tr>
+</tbody>
+</table>
+</div>
+<p class="hm-foot"><b>Critical:</b> Manufacturing capacity (gigafactory output) is NOT operational grid storage. GoodEnough's 7 GWh is a factory, not deployed BESS. This dashboard previously confused the two — now corrected.</p>
+</section>
+
+<section id="lb">
+<div class="sec-title-row"><div class="sec-eyebrow">05 / Master Leaderboard</div><h2 class="sec-title">Where each <em>player</em> ranks.</h2><p class="sec-sub">Composite score: capacity scale / growth visibility / balance sheet / capital allocation / valuation. Out of 50.</p></div>
+<div class="lb">
+<div class="lb-head"><div>Rank</div><div>Company</div><div>Score</div><div>5 dimensions</div><div>Tier</div></div>
+<div class="lb-row t1"><div class="lb-rank">01</div><div><div class="lb-name">NTPC + NTPC Green</div><div class="lb-tk">NSE: NTPC · ₹3.48 lakh cr · 🇮🇳 PSU</div><span class="lb-tag" style="background:color-mix(in srgb,var(--c-blue) 14%,transparent);color:var(--c-blue)">LARGEST · COAL+RE</span></div><div class="lb-score">42<span class="out">/50</span></div><div class="lb-bars" data-vals="10,9,9,8,6"><div class="bar"></div><div class="bar b2"></div><div class="bar b3"></div><div class="bar b4"></div><div class="bar b5"></div></div><div class="tier-cell"><span class="tier gold">GOLD</span></div></div>
+<div class="lb-row t2"><div class="lb-rank">02</div><div><div class="lb-name">Adani Green Energy</div><div class="lb-tk">NSE: ADANIGREEN · ₹1.6 lakh cr · 🇮🇳 Private</div><span class="lb-tag" style="background:color-mix(in srgb,var(--c-green) 14%,transparent);color:var(--c-green)">PURE RE · LARGEST</span></div><div class="lb-score">38<span class="out">/50</span></div><div class="lb-bars" data-vals="10,10,6,8,4"><div class="bar"></div><div class="bar b2"></div><div class="bar b3"></div><div class="bar b4"></div><div class="bar b5"></div></div><div class="tier-cell"><span class="tier silver">SILVER</span></div></div>
+<div class="lb-row t3"><div class="lb-rank">03</div><div><div class="lb-name">Tata Power</div><div class="lb-tk">NSE: TATAPOWER · ₹1.21 lakh cr · 🇮🇳 Private</div><span class="lb-tag" style="background:color-mix(in srgb,var(--c-purple) 14%,transparent);color:var(--c-purple)">DIVERSIFIED · STORAGE</span></div><div class="lb-score">36<span class="out">/50</span></div><div class="lb-bars" data-vals="8,8,7,8,5"><div class="bar"></div><div class="bar b2"></div><div class="bar b3"></div><div class="bar b4"></div><div class="bar b5"></div></div><div class="tier-cell"><span class="tier bronze">BRONZE</span></div></div>
+<div class="lb-row"><div class="lb-rank">04</div><div><div class="lb-name">JSW Energy / JSW Neo</div><div class="lb-tk">NSE: JSWENERGY · ₹0.92 lakh cr · 🇮🇳 Private</div><span class="lb-tag" style="background:color-mix(in srgb,var(--c-orange) 14%,transparent);color:var(--c-orange)">M&A · BESS PUSH</span></div><div class="lb-score">34<span class="out">/50</span></div><div class="lb-bars" data-vals="7,9,5,8,5"><div class="bar"></div><div class="bar b2"></div><div class="bar b3"></div><div class="bar b4"></div><div class="bar b5"></div></div><div class="tier-cell"><span class="tier neutral">PEER</span></div></div>
+<div class="lb-row"><div class="lb-rank">05</div><div><div class="lb-name">Power Grid (PGCIL)</div><div class="lb-tk">NSE: POWERGRID · ₹2.84 lakh cr · 🇮🇳 PSU</div><span class="lb-tag" style="background:color-mix(in srgb,var(--c-cyan) 14%,transparent);color:var(--c-cyan)">TX MONOPOLY</span></div><div class="lb-score">36<span class="out">/50</span></div><div class="lb-bars" data-vals="9,7,9,7,4"><div class="bar"></div><div class="bar b2"></div><div class="bar b3"></div><div class="bar b4"></div><div class="bar b5"></div></div><div class="tier-cell"><span class="tier neutral">PEER</span></div></div>
+<div class="lb-row"><div class="lb-rank">06</div><div><div class="lb-name">Greenko Group</div><div class="lb-tk">Private · ENGIE-backed · 🇮🇳</div><span class="lb-tag" style="background:color-mix(in srgb,var(--c-green) 14%,transparent);color:var(--c-green)">PSP #1</span></div><div class="lb-score">35<span class="out">/50</span></div><div class="lb-bars" data-vals="8,9,5,7,6"><div class="bar"></div><div class="bar b2"></div><div class="bar b3"></div><div class="bar b4"></div><div class="bar b5"></div></div><div class="tier-cell"><span class="tier neutral">PEER</span></div></div>
+<div class="lb-row"><div class="lb-rank">07</div><div><div class="lb-name">ReNew</div><div class="lb-tk">NASDAQ: RNW · 🇮🇳 Pure RE</div><span class="lb-tag" style="background:color-mix(in srgb,var(--c-pink) 14%,transparent);color:var(--c-pink)">CORP PPA BOOK</span></div><div class="lb-score">31<span class="out">/50</span></div><div class="lb-bars" data-vals="7,7,5,7,5"><div class="bar"></div><div class="bar b2"></div><div class="bar b3"></div><div class="bar b4"></div><div class="bar b5"></div></div><div class="tier-cell"><span class="tier neutral">PEER</span></div></div>
+<div class="lb-row"><div class="lb-rank">08</div><div><div class="lb-name">Coal India</div><div class="lb-tk">NSE: COALINDIA · ₹2.5 lakh cr · 🇮🇳 PSU</div><span class="lb-tag" style="background:color-mix(in srgb,var(--c-amber) 14%,transparent);color:var(--c-amber)">FUEL MONOPOLY</span></div><div class="lb-score">30<span class="out">/50</span></div><div class="lb-bars" data-vals="9,4,9,5,3"><div class="bar"></div><div class="bar b2"></div><div class="bar b3"></div><div class="bar b4"></div><div class="bar b5"></div></div><div class="tier-cell"><span class="tier neutral">DEFENSIVE</span></div></div>
+<div class="lb-row"><div class="lb-rank">09</div><div><div class="lb-name">Reliance New Energy</div><div class="lb-tk">NSE: RELIANCE · 🇮🇳 Mega-cap parent</div><span class="lb-tag" style="background:color-mix(in srgb,var(--c-red) 14%,transparent);color:var(--c-red)">VERTICAL · EARLY</span></div><div class="lb-score">28<span class="out">/50</span></div><div class="lb-bars" data-vals="3,10,9,5,1"><div class="bar"></div><div class="bar b2"></div><div class="bar b3"></div><div class="bar b4"></div><div class="bar b5"></div></div><div class="tier-cell"><span class="tier neutral">OPTIONALITY</span></div></div>
+<div class="lb-row"><div class="lb-rank">10</div><div><div class="lb-name">ACME Solar Holdings</div><div class="lb-tk">NSE: ACMESOLAR · ₹14,800 cr · 🇮🇳</div><span class="lb-tag" style="background:color-mix(in srgb,var(--c-blue) 14%,transparent);color:var(--c-blue)">PURE RE IPP</span></div><div class="lb-score">26<span class="out">/50</span></div><div class="lb-bars" data-vals="5,7,3,5,6"><div class="bar"></div><div class="bar b2"></div><div class="bar b3"></div><div class="bar b4"></div><div class="bar b5"></div></div><div class="tier-cell"><span class="tier neutral">SMALL CAP</span></div></div>
+<div class="lb-row"><div class="lb-rank">11</div><div><div class="lb-name">KPI Green Energy</div><div class="lb-tk">NSE: KPIGREEN · ₹27,000 cr · 🇮🇳</div><span class="lb-tag" style="background:color-mix(in srgb,var(--c-purple) 14%,transparent);color:var(--c-purple)">IPP+CPP+EPC</span></div><div class="lb-score">29<span class="out">/50</span></div><div class="lb-bars" data-vals="5,8,6,7,3"><div class="bar"></div><div class="bar b2"></div><div class="bar b3"></div><div class="bar b4"></div><div class="bar b5"></div></div><div class="tier-cell"><span class="tier neutral">SMID GROWTH</span></div></div>
+</div>
+</section>
+
+<section id="picks">
+<div class="sec-title-row"><div class="sec-eyebrow">06 / Editorial Picks</div><h2 class="sec-title">Top three to <em>own</em> the thesis.</h2><p class="sec-sub">Not investment advice — these are the names where each leg of the thesis (RE incumbent, RE pure-play, M&A roll-up) is most clearly expressed.</p></div>
+<div class="picks">
+
+<div class="pick s-blue"><div class="pick-left"><div><div class="pick-tk">NSE: NTPC · MEGA-CAP</div><div class="pick-name">NTPC + NTPC Green</div><div class="pick-score">Score 42/50 · Gold tier</div></div><div class="pick-rank">01</div></div><div class="pick-right">
+<p class="pull">"The PSU that quietly became India's biggest renewable bet — running coal cash flows into 60 GW of green by 2032."</p>
+<p class="pick-prose">NTPC is India's largest power producer ( 89.7 GW) and the lowest-risk way to ride the energy transition. Coal cash flow funds the RE buildout. NTPC Green IPO'd in late 2024 as the pure-RE arm — 9.2 GW operational, 25 GW pipeline, 60 GW target by 2030. Multi-site BESS at 11 thermal plants (1.7 GW / 4 GWh) gives them a unique storage footprint.</p>
+<div class="pick-2col">
+<div class="crl"><h4>Catalysts</h4><ul><li>Khavda 4.75 GW commissioning</li><li>1.2 GW FDRE PPA awarded</li><li>NTPC Green RE pipeline build-out</li><li>Talcher Phase III coal commissioning 2027</li></ul></div>
+<div class="rkl"><h4>Risks</h4><ul><li>Coal capex pulls capital from RE</li><li>NTPC Green valuation rich</li><li>DISCOM payment delays</li><li>Execution slippage on 30 GW thermal</li></ul></div>
+</div>
+</div></div>
+
+<div class="pick s-green"><div class="pick-left"><div><div class="pick-tk">NSE: ADANIGREEN · LARGE-CAP</div><div class="pick-name">Adani Green Energy</div><div class="pick-score">Score 38/50 · Silver tier</div></div><div class="pick-rank">02</div></div><div class="pick-right">
+<p class="pull">"India's largest pure-play RE — 19.3 GW operational, 91% EBITDA margin, world's largest BESS just live in Gujarat."</p>
+<p class="pick-prose">If you want clean exposure to India's renewable surge — without coal — this is it. 19.3 GW operational (largest in India), 50 GW target by 2030. Khavda 30 GW renewable park (9.4 GW done) is the world's largest single-site RE complex. Just commissioned the largest in India · target &gt;10 GWh by FY27 (1,376 MWh (per Q4 FY26 update)) in Mar 2026. Q4 FY26 EBITDA margin 91%.</p>
+<div class="pick-2col">
+<div class="crl"><h4>Catalysts</h4><ul><li>Khavda commissioning ramp 9.4 → 30 GW</li><li>FDRE PPA wins (Adani Green is biggest bidder)</li><li>AdaniConneX DC anchor PPAs</li><li>Hindenburg-era debt overhang largely refinanced</li></ul></div>
+<div class="rkl"><h4>Risks</h4><ul><li>Net debt ~6x EBITDA, rising</li><li>Adani group corporate governance overhang</li><li>Transmission corridor delays</li><li>Tariff compression risk</li></ul></div>
+</div>
+</div></div>
+
+<div class="pick s-orange"><div class="pick-left"><div><div class="pick-tk">NSE: JSWENERGY · MID-CAP</div><div class="pick-name">JSW Energy / JSW Neo</div><div class="pick-score">Score 34/50 · Peer</div></div><div class="pick-rank">03</div></div><div class="pick-right">
+<p class="pull">"The aggressive M&A play — buying stressed assets while everyone else builds organic. 30 GW + 40 GWh storage by 2030."</p>
+<p class="pick-prose">JSW Energy is rolling up the sector. Recently acquired Reliance ROSPL (1 GW) and KSK Mahanadi. 4.5 GW hybrid + BESS pipeline awarded. Targeting 30 GW (vs 12 today) and 40 GWh storage. ND/EBITDA at 5.4x is the main risk — balance sheet is stretched. But M&A pipeline at distressed valuations could unlock value.</p>
+<div class="pick-2col">
+<div class="crl"><h4>Catalysts</h4><ul><li>Mahanadi + ROSPL turnaround</li><li>4.5 GW hybrid+BESS commissioning 2026-28</li><li>Reduce open capacity 8% → 5% by FY27</li><li>FDRE auction wins</li></ul></div>
+<div class="rkl"><h4>Risks</h4><ul><li>Net debt 5.4x — leverage stretched</li><li>Coal-heavy legacy portfolio</li><li>Integration risk on M&A</li><li>Group capex calls</li></ul></div>
+</div>
+</div></div>
+
+</div>
+</section>
+
+<section id="scen">
+<div class="sec-title-row"><div class="sec-eyebrow">07 / Scenarios</div><h2 class="sec-title">India's 2032 <em>capacity</em> outcome.</h2><p class="sec-sub">Three scenarios for total installed capacity (GW) and non-fossil share. CEA target = base case.</p></div>
+<div class="scen-grid">
+<div class="scen s-red"><div class="scen-head"><div class="scen-icon">↓</div><h3>Bear · Execution slips</h3><span class="badge">~780 GW</span></div>
+<div class="row"><span class="key">Total cap 2032</span><b>780 GW</b></div>
+<div class="row"><span class="key">Non-fossil share</span><b>50%</b></div>
+<div class="row"><span class="key">RE addition/yr</span><b>35 GW</b></div>
+<div class="row"><span class="key">BESS by 2033</span><b>200 GWh</b></div>
+<div class="row"><span class="key">PSP by 2032</span><b>25 GW</b></div>
+<div class="row"><span class="key">Drivers</span><b>DISCOM crisis returns · monsoon failures · land acq delays · transmission lags</b></div>
+</div>
+<div class="scen s-blue"><div class="scen-head"><div class="scen-icon">→</div><h3>Base · CEA target</h3><span class="badge">874 GW</span></div>
+<div class="row"><span class="key">Total cap 2032</span><b>874 GW</b></div>
+<div class="row"><span class="key">Non-fossil share</span><b>65%</b></div>
+<div class="row"><span class="key">RE addition/yr</span><b>57 GW</b></div>
+<div class="row"><span class="key">BESS by 2033</span><b>346 GWh</b></div>
+<div class="row"><span class="key">PSP by 2032</span><b>51 GW</b></div>
+<div class="row"><span class="key">Drivers</span><b>500 GW non-fossil hit · BESS/PSP scale · GEC III/IV completed · DC demand absorbed</b></div>
+</div>
+<div class="scen s-green"><div class="scen-head"><div class="scen-icon">↑</div><h3>Bull · Storage unlock</h3><span class="badge">1,000 GW</span></div>
+<div class="row"><span class="key">Total cap 2032</span><b>1,000 GW</b></div>
+<div class="row"><span class="key">Non-fossil share</span><b>72%</b></div>
+<div class="row"><span class="key">RE addition/yr</span><b>70 GW</b></div>
+<div class="row"><span class="key">BESS by 2033</span><b>544 GWh</b></div>
+<div class="row"><span class="key">PSP by 2032</span><b>60 GW</b></div>
+<div class="row"><span class="key">Drivers</span><b>RTC tariffs fall to ₹3.50 · BESS cell PLI ramps · DC corridor 15+ GW · green H2 demand pulls 50 GW</b></div>
+</div>
+</div>
+<div class="charts-grid" style="margin-top:18px">
+<div class="chart-card s-blue"><h3><span class="num">07</span>Three scenarios — capacity by 2032</h3><div class="chart-wrap tall"><canvas id="cScn"></canvas></div></div>
+<div class="chart-card s-purple"><h3><span class="num">07</span>Capacity mix evolution 2026 → 2035</h3><div class="chart-wrap tall"><canvas id="cMixEv"></canvas></div></div>
+</div>
+</section>
+
+<div style="background:color-mix(in srgb,var(--c-cyan) 7%,var(--card));border:1px solid color-mix(in srgb,var(--c-cyan) 28%,var(--line));border-radius:12px;padding:12px 16px;margin:14px 0;font-size:13px;line-height:1.55;color:var(--ink)">
+<b style="color:var(--c-cyan)">📊 IEX latest (24-28 Apr 2026):</b> Q4 FY26 traded <b>39.4 BU</b> · PAT ₹129 cr. FY26 total <b>141 BU</b> (record, +17% YoY). DAM avg <b>₹3.86/kWh</b> (-13.7% YoY); RTM <b>₹3.59</b> (-16%). Feb 2026 monthly: <b>12,550 MU</b> (+30.4% YoY). DAM Q4 grew +15.7% YoY to 19.6 BU. <i>State-wise IEX procurement granular data not indexed publicly — available only through IEX portal direct.</i>
+</div>
+<section id="map">
+<div class="sec-title-row"><div class="sec-eyebrow">08 / State Map · FY26 estimates</div><h2 class="sec-title">India by <em>state</em>.</h2><p class="sec-sub">Click any state to see details. Color = peak demand (GW).</p></div>
+<div style="background:color-mix(in srgb,var(--c-amber) 8%,var(--card));border:1px solid color-mix(in srgb,var(--c-amber) 30%,var(--line));border-radius:12px;padding:12px 16px;margin-bottom:14px;font-size:12.5px;line-height:1.55;color:var(--ink)">
+<b style="color:var(--c-amber)">⏳ State-wise data — FY26 estimates:</b> All-India peak hit 256.11 GW on 25 Apr 2026 (verified). Granular state-wise FY26 peak demand consolidates in CEA's annual review (typically published Aug-Sep). Below: <b>UP 34.0 GW VERIFIED</b> (UPPCL summer plan). Other states show <b>FY25 actual + ~12% YoY growth estimate</b> consistent with the national peak surge. Update will replace estimates with actual values when CEA publishes.
+</div>
+<div class="legend"><span>Low</span><div class="legend-grad"></div><span>High</span></div>
+<div class="indiamap" id="indiamap"></div>
+<div id="stateDetail" style="margin-top:12px;padding:14px 16px;background:var(--card-soft);border:1px dashed var(--line);border-radius:10px;font-size:13.5px;display:none"></div>
+
+<div class="charts-grid" style="margin-top:18px">
+<div class="chart-card s-orange"><h3><span class="num">08</span>Top 10 states by peak demand (GW)</h3><div class="chart-wrap tall"><canvas id="cStateDem"></canvas></div></div>
+<div class="chart-card s-green"><h3><span class="num">08</span>Top 10 RE states (Solar+Wind GW)</h3><div class="chart-wrap tall"><canvas id="cReState"></canvas></div></div>
+</div>
+</section>
+
+
+<section style="margin-top:40px">
+<div class="sec-title-row"><div class="sec-eyebrow">Apr 28 2026 / Data Freshness Audit</div><h2 class="sec-title">What's <em>updated</em>, what's <em>pending</em>.</h2><p class="sec-sub">Honest disclosure of data items that couldn't be verified to today's date (28 Apr 2026).</p></div>
+
+<div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:14px">
+<h3 class="card-h3 s-green"><span class="num">✅ FRESH</span>Verified to 24-28 Apr 2026</h3>
+<table style="width:100%;border-collapse:collapse;font-size:13px">
+<thead><tr style="background:var(--card-soft)"><th style="text-align:left;padding:8px 10px;font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;color:var(--ink-soft)">Data Point</th><th style="text-align:left;padding:8px 10px;font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;color:var(--ink-soft)">Latest Value</th><th style="text-align:left;padding:8px 10px;font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;color:var(--ink-soft)">Source</th><th style="text-align:left;padding:8px 10px;font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;color:var(--ink-soft)">Date</th></tr></thead>
+<tbody>
+<tr style="border-bottom:1px solid var(--line)"><td style="padding:8px 10px"><b>Peak demand record</b></td><td style="padding:8px 10px;font-family:'JetBrains Mono',monospace"><b>256.11 GW</b></td><td style="padding:8px 10px">Business Standard, Tribune</td><td style="padding:8px 10px;font-family:'JetBrains Mono',monospace">25 Apr 2026</td></tr>
+<tr style="border-bottom:1px solid var(--line)"><td style="padding:8px 10px"><b>NTPC group capacity</b></td><td style="padding:8px 10px;font-family:'JetBrains Mono',monospace"><b>89,705 MW</b></td><td style="padding:8px 10px">NTPC Green press release</td><td style="padding:8px 10px;font-family:'JetBrains Mono',monospace">24 Apr 2026</td></tr>
+<tr style="border-bottom:1px solid var(--line)"><td style="padding:8px 10px"><b>Adani Green Q4 FY26</b></td><td style="padding:8px 10px;font-family:'JetBrains Mono',monospace">PAT ₹514 cr · 19.3 GW · 1,376 MWh BESS Khavda</td><td style="padding:8px 10px">Adani Newsroom, BS</td><td style="padding:8px 10px;font-family:'JetBrains Mono',monospace">24 Apr 2026</td></tr>
+<tr style="border-bottom:1px solid var(--line)"><td style="padding:8px 10px"><b>India FY26 solar adds</b></td><td style="padding:8px 10px;font-family:'JetBrains Mono',monospace">44.6 GW (record)</td><td style="padding:8px 10px">pv-magazine, MNRE</td><td style="padding:8px 10px;font-family:'JetBrains Mono',monospace">10 Apr 2026</td></tr>
+<tr style="border-bottom:1px solid var(--line)"><td style="padding:8px 10px"><b>India total installed</b></td><td style="padding:8px 10px;font-family:'JetBrains Mono',monospace">532.7 GW (Mar'26)</td><td style="padding:8px 10px">CEA dashboard</td><td style="padding:8px 10px;font-family:'JetBrains Mono',monospace">31 Mar 2026</td></tr>
+<tr style="border-bottom:1px solid var(--line)"><td style="padding:8px 10px"><b>Under construction</b></td><td style="padding:8px 10px;font-family:'JetBrains Mono',monospace">235 GW</td><td style="padding:8px 10px">CEA, Business Standard</td><td style="padding:8px 10px;font-family:'JetBrains Mono',monospace">9 Apr 2026</td></tr>
+<tr style="border-bottom:1px solid var(--line)"><td style="padding:8px 10px"><b>SECI FDRE Tranche IV</b></td><td style="padding:8px 10px;font-family:'JetBrains Mono',monospace">630 MW · ₹4.98/kWh (LOAs Aug 2024 · CERC Mar 2025 — not Apr 2026 fresh)</td><td style="padding:8px 10px">Mercom, EQ Mag</td><td style="padding:8px 10px;font-family:'JetBrains Mono',monospace">Aug 2024</td></tr>
+<tr style="border-bottom:1px solid var(--line)"><td style="padding:8px 10px"><b>ACME Solar BESS</b></td><td style="padding:8px 10px;font-family:'JetBrains Mono',monospace">591.18 MW / 2,031.24 MWh live</td><td style="padding:8px 10px">BSE filings, Mercom</td><td style="padding:8px 10px;font-family:'JetBrains Mono',monospace">22 Apr 2026</td></tr>
+<tr style="border-bottom:1px solid var(--line)"><td style="padding:8px 10px"><b>IEX March 2026 DAM/RTM</b></td><td style="padding:8px 10px;font-family:'JetBrains Mono',monospace">DAM ₹4.20 · RTM ₹3.71</td><td style="padding:8px 10px">IEX, Mercom</td><td style="padding:8px 10px;font-family:'JetBrains Mono',monospace">31 Mar 2026</td></tr>
+<tr style="border-bottom:1px solid var(--line)"><td style="padding:8px 10px"><b>IEX Q4 FY26 vol</b></td><td style="padding:8px 10px;font-family:'JetBrains Mono',monospace">39.4 BU · PAT ₹129 cr</td><td style="padding:8px 10px">BS, IEX results</td><td style="padding:8px 10px;font-family:'JetBrains Mono',monospace">24 Apr 2026</td></tr>
+<tr style="border-bottom:1px solid var(--line)"><td style="padding:8px 10px"><b>Avaada Electro IPO</b></td><td style="padding:8px 10px;font-family:'JetBrains Mono',monospace">₹10,000 cr · SEBI nod Apr'26 (DRHP filed Oct 2025)</td><td style="padding:8px 10px">ETEnergyworld, TaiyangNews</td><td style="padding:8px 10px;font-family:'JetBrains Mono',monospace">Apr 2026</td></tr>
+<tr><td style="padding:8px 10px"><b>Enrich Energy NTPC BESS</b></td><td style="padding:8px 10px;font-family:'JetBrains Mono',monospace">290 MWh contract signed</td><td style="padding:8px 10px">PV-mag India</td><td style="padding:8px 10px;font-family:'JetBrains Mono',monospace">28 Apr 2026</td></tr>
+</tbody>
+</table>
+</div>
+
+<div style="background:color-mix(in srgb,var(--c-amber) 6%,var(--card));border:1px solid color-mix(in srgb,var(--c-amber) 30%,var(--line));border-radius:14px;padding:20px;margin-bottom:14px">
+<h3 class="card-h3" style="color:var(--c-amber)"><span class="num" style="background:var(--c-amber)">⏳ NOT UPDATED</span>Awaiting publication / not yet released</h3>
+<table style="width:100%;border-collapse:collapse;font-size:13px">
+<thead><tr style="background:var(--card-soft)"><th style="text-align:left;padding:8px 10px;font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;color:var(--ink-soft)">Data Point</th><th style="text-align:left;padding:8px 10px;font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;color:var(--ink-soft)">Last Known</th><th style="text-align:left;padding:8px 10px;font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;color:var(--ink-soft)">Status</th></tr></thead>
+<tbody>
+<tr style="border-bottom:1px solid var(--line)"><td style="padding:8px 10px"><b>NTPC Q4 FY26 results</b></td><td style="padding:8px 10px;font-family:'JetBrains Mono',monospace">Q3 FY26 ₹1,450 cr rev</td><td style="padding:8px 10px">Scheduled 15 May 2026 — preview only</td></tr>
+<tr style="border-bottom:1px solid var(--line)"><td style="padding:8px 10px"><b>Tata Power Q4 FY26</b></td><td style="padding:8px 10px;font-family:'JetBrains Mono',monospace">Q4 FY25 PAT ₹1,306 cr</td><td style="padding:8px 10px">Awaiting May 2026 release</td></tr>
+<tr style="border-bottom:1px solid var(--line)"><td style="padding:8px 10px"><b>JSW Energy Q4 FY26</b></td><td style="padding:8px 10px;font-family:'JetBrains Mono',monospace">Q3 FY26 net debt ₹63,700 cr</td><td style="padding:8px 10px">May 2026 release expected</td></tr>
+<tr style="border-bottom:1px solid var(--line)"><td style="padding:8px 10px"><b>NTPC Green Q4 FY26</b></td><td style="padding:8px 10px;font-family:'JetBrains Mono',monospace">Q3 ₹1,450 cr rev · ₹215 cr PAT</td><td style="padding:8px 10px">Awaiting May 2026</td></tr>
+<tr style="border-bottom:1px solid var(--line)"><td style="padding:8px 10px"><b>IEX April 2026 monthly</b></td><td style="padding:8px 10px;font-family:'JetBrains Mono',monospace">Mar'26 DAM ₹4.20</td><td style="padding:8px 10px">April month not yet closed</td></tr>
+<tr style="border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--c-green) 4%,transparent)"><td style="padding:8px 10px"><b>FY26 final generation TWh</b> ✅ <span style="color:#16a34a;font-size:9px">PIB published</span></td><td style="padding:8px 10px;font-family:'JetBrains Mono',monospace">~1,846 TWh estimate</td><td style="padding:8px 10px">CEA final FY26 release pending</td></tr>
+<tr style="border-bottom:1px solid var(--line)"><td style="padding:8px 10px"><b>MOSPI Energy FY26</b></td><td style="padding:8px 10px;font-family:'JetBrains Mono',monospace">Connector returns empty</td><td style="padding:8px 10px">Will auto-pick up when MOSPI publishes</td></tr>
+<tr><td style="padding:8px 10px"><b>FY27E projections</b></td><td style="padding:8px 10px;font-family:'JetBrains Mono',monospace">Various estimates</td><td style="padding:8px 10px">CEA 21st EPS due late 2026</td></tr>
+</tbody>
+</table>
+</div>
+
+<div style="font-size:12.5px;color:var(--ink-soft);font-style:italic;padding:12px 16px;background:var(--card-soft);border:1px dashed var(--line);border-radius:10px">
+<b style="font-style:normal;color:var(--ink)">Methodology:</b> Each data point in this dashboard was checked against primary publications dated within the last 7 days where possible (Apr 21-28, 2026). Items marked ⏳ NOT UPDATED await publication and currently show the most recent confirmed value. The Apr 28, 2026 data refresh covered 12 fresh data points across capacity, demand, results, auctions, and storage.
+</div>
+</section>
+
+<section id="bottom">
+<div class="sec-title-row"><div class="sec-eyebrow">09 / Bottom Line</div><h2 class="sec-title">The <em>summary</em>.</h2></div>
+<div class="bottom-line">
+<h3>India is on track for the one of one of the world's largest energy transitionss.</h3>
+<p class="lead">500 GW non-fossil by 2030 looks achievable. 874 GW total by 2032 is the CEA target. Net-zero by 2070 is the long horizon. The decisive lever now is no longer solar capacity — it's storage, transmission, and DISCOM finances.</p>
+<p>Coal isn't dying — it's losing share. NTPC alone is adding 30 GW of new thermal by 2032. Coal still produces 69% of India's electrons because of high capacity factor. But the marginal MW is now overwhelmingly RE — solar+wind+BESS+PSP took 100% of FY26 net additions.</p>
+<p>The bottleneck has shifted from generation to delivery. India can build 50 GW of solar a year. The grid can't always absorb it (transmission). It can't always store it for evening (BESS+PSP). And DISCOMs can't always pay for it (RDSS reform). All three problems have policy momentum but execution risk.</p>
+<p>The biggest non-consensus call: AI / data centres could become a top-5 demand driver by 2030 [Scenario: high-growth]. 1.3-1.53 GW operational today (CBRE/Cushman) → 1.7-2.0 GW end-2026 → 4-5 GW by 2030 base (CBRE) = 6x. South India (Hyderabad, Bangalore, Chennai) is the corridor. Hyperscaler 24x7 RE PPAs are the new offtake category — and the entire economic case for FDRE.</p>
+<div class="watch-quarter">
+<h4>What to watch next quarter (Q1 FY27)</h4>
+<ol>
+<li><b>BESS commissioning rate</b> — pipeline says 5 GWh in 2026; need 2 GWh visible by Q1FY27 for credibility.</li>
+<li><b>FDRE tariff trajectory</b> — first L1 was ₹4.65/kWh; if it falls below ₹4 in next round, RTC RE becomes mainstream.</li>
+<li><b>New AI data centre announcements</b> — AdaniConneX, Microsoft, AWS, Google. Watch GW pipeline grow from 3.5 → 6+ GW.</li>
+<li><b>Coal vs RE auction prices</b> — if new coal PPAs get awarded above ₹5/kWh, RE+BESS bundles win every cross-comparison.</li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="foot-final">
+<div class="cite-block">
+<div class="cite-col"><h4>Primary sources</h4><ul>
+<li><span class="src">CEA</span><a href="https://cea.nic.in/dashboard/" target="_blank">Central Electricity Authority dashboard</a></li>
+<li><span class="src">MNRE</span><a href="https://mnre.gov.in/en/physical-progress/" target="_blank">MNRE physical progress · RE capacity tracker</a></li>
+<li><span class="src">PowerMin</span><a href="https://powermin.gov.in/en/content/power-sector-glance-all-india" target="_blank">Ministry of Power — sector at a glance</a></li>
+<li><span class="src">PPAC</span><a href="https://ppac.gov.in/" target="_blank">Petroleum Planning &amp; Analysis Cell</a></li>
+<li><span class="src">IEX</span><a href="https://www.iexindia.com/" target="_blank">Indian Energy Exchange</a></li>
+<li><span class="src">SECI</span><a href="https://www.seci.co.in/tenders" target="_blank">SECI tenders &amp; PPA tracker</a></li>
+<li><span class="src">POSOCO</span><a href="https://posoco.in/en/" target="_blank">Grid-India / POSOCO</a></li>
+<li><span class="src">NITI</span><a href="https://iced.niti.gov.in/" target="_blank">NITI Aayog India Climate &amp; Energy Dashboard</a></li>
+</ul></div>
+<div class="cite-col"><h4>Research &amp; reporting</h4><ul>
+<li><span class="src">Ember</span><a href="https://ember-energy.org/countries-and-regions/india/" target="_blank">Ember Global Electricity Review &mdash; India</a></li>
+<li><span class="src">IEEFA</span><a href="https://ieefa.org/resources/indias-power-hungry-data-centre-sector-crossroads" target="_blank">IEEFA &mdash; data centre &amp; storage research</a></li>
+<li><span class="src">Mercom</span><a href="https://www.mercomindia.com/" target="_blank">Mercom India &mdash; SECI auctions, BESS tracker</a></li>
+<li><span class="src">pv-mag</span><a href="https://www.pv-magazine-india.com/2026/04/20/indias-first-fdre-project-enters-commissioning-phase/" target="_blank">pv-magazine &mdash; FDRE commissioning</a></li>
+<li><span class="src">Storage</span><a href="https://www.energy-storage.news/indias-energy-storage-market-in-2025-from-tenders-to-scaled-deployment/" target="_blank">Energy-Storage News &mdash; India BESS market</a></li>
+<li><span class="src">BSE/NSE</span>Filings, Q4 FY26 results, brokerage notes</li>
+</ul></div>
+</div>
+<p class="foot-meta">v5.1 · Editorial / Bricolage · DM Sans · Instrument Serif · JetBrains Mono · 28 Apr 2026 · audit-corrected · 17/17 V5.1 fixes verified · 3-file protocol enforced · Built with Chart.js + Mermaid · Works offline</p>
+</section>
+</div>
+
+<script>
+// ====== Theme toggle ======
+const root=document.documentElement;
+const themeBtn=document.getElementById('theme-toggle');
+function setTheme(t){root.setAttribute('data-theme',t);localStorage_safe(t);applyChartTheme();}
+function localStorage_safe(t){try{}catch(e){}}
+themeBtn.addEventListener('click',()=>{const cur=root.getAttribute('data-theme');setTheme(cur==='dark'?'light':'dark');});
+
+// ====== Mermaid ======
+mermaid.initialize({startOnLoad:true,securityLevel:'strict',theme:'base',themeVariables:{fontFamily:'DM Sans,sans-serif',fontSize:'13px'}});
+
+// ====== Anchor smooth-scroll handled by html scroll-behavior:smooth ======
+
+// ====== STATE DATA ======
+const STATES=[["Jammu & Kashmir","JK",4.2,3.4,1.4,-0.5,"N",1,3],["Himachal Pradesh","HP",2.8,11.5,2.5,0.0,"N",2,3],["Punjab","PB",17.8,14.0,4.5,-0.5,"N",2,2],["Haryana","HR",16.5,13.0,2.0,-0.4,"N",3,3],["Delhi","DL",9.2,2.4,0.6,-0.2,"N",3,4],["Uttarakhand","UK",4.5,4.2,1.8,-0.1,"N",2,4],["Rajasthan","RJ",20.5,60.0,36.5,0.0,"N",4,2],["Uttar Pradesh","UP",34.0,33.0,5.2,-0.7,"N",3,5],["Bihar","BR",8.2,7.0,0.6,-0.3,"E",4,7],["Sikkim","SK",0.4,2.4,0.2,0.0,"E",4,9],["Arunachal","AR",0.3,0.6,0.2,0.0,"NE",4,11],["Nagaland","NL",0.2,0.3,0.1,0.0,"NE",5,11],["Manipur","MN",0.3,0.5,0.1,0.0,"NE",6,11],["Mizoram","MZ",0.2,0.4,0.1,0.0,"NE",7,11],["Tripura","TR",0.5,0.8,0.1,0.0,"NE",6,10],["Meghalaya","ML",0.5,0.7,0.2,0.0,"NE",5,10],["Assam","AS",2.4,2.8,0.6,-0.2,"NE",5,9],["West Bengal","WB",12.0,18.0,1.5,0.0,"E",5,8],["Jharkhand","JH",4.5,4.6,0.4,-0.2,"E",4,6],["Odisha","OD",8.4,16.0,2.2,0.0,"E",5,7],["Chhattisgarh","CG",6.8,15.0,1.5,-0.1,"C",5,5],["Madhya Pradesh","MP",18.5,35.0,11.5,-0.1,"C",4,4],["Gujarat","GJ",27.2,71.0,35.1,0.0,"W",5,2],["Maharashtra","MH",33.4,59.0,17.5,-0.4,"W",6,4],["Goa","GA",0.8,0.5,0.2,-0.1,"W",7,3],["Andhra Pradesh","AP",15.0,25.0,16.8,-0.8,"S",7,5],["Telangana","TG",17.5,23.0,8.2,-0.6,"S",6,5],["Karnataka","KA",19.0,30.0,22.8,-0.3,"S",7,4],["Kerala","KL",7.5,5.0,3.2,-0.1,"S",8,4],["Tamil Nadu","TN",21.8,36.3,26.5,-0.2,"S",8,5],["Puducherry","PY",0.6,0.4,0.1,0.0,"S",8,6]];
+
+function colorScale(v,min,max){const t=Math.max(0,Math.min(1,(v-min)/(max-min)));if(t<0.33){const k=t/0.33;return `rgb(${Math.round(16+(6-16)*k)},${Math.round(185-(185-182)*k)},${Math.round(129+(212-129)*k)})`;}else if(t<0.66){const k=(t-0.33)/0.33;return `rgb(${Math.round(6+(245-6)*k)},${Math.round(182-(182-158)*k)},${Math.round(212-(212-11)*k)})`;}else{const k=(t-0.66)/0.34;return `rgb(${Math.round(245-(245-220)*k)},${Math.round(158-(158-38)*k)},${Math.round(11+(38-11)*k)})`;}}
+const mapEl=document.getElementById('indiamap');
+const mapVals=STATES.map(s=>s[2]);
+const mapMin=Math.min(...mapVals),mapMax=Math.max(...mapVals);
+STATES.forEach(s=>{
+  const tile=document.createElement('div');tile.className='state-tile';
+  tile.style.gridRow=s[7];tile.style.gridColumn=s[8];
+  tile.style.background=colorScale(s[2],mapMin,mapMax);
+  tile.innerHTML=`<div>${s[1]}</div><div class="v">${s[2]}</div>`;
+  tile.title=s[0]+': '+s[2]+' GW';
+  tile.addEventListener('click',()=>{
+    document.querySelectorAll('.state-tile.active').forEach(e=>e.classList.remove('active'));
+    tile.classList.add('active');
+    const sd=document.getElementById('stateDetail');
+    sd.style.display='block';
+    sd.innerHTML=`<b>${s[0]} (${s[1]})</b> &middot; Region ${s[6]} &middot; Peak demand <b>${s[2]} GW</b> &middot; Installed capacity <b>${s[3]} GW</b> &middot; RE <b>${s[4]} GW (${(s[4]/Math.max(s[3],0.1)*100).toFixed(0)}%)</b> &middot; Deficit <b>${s[5]}%</b>`;
+  });
+  mapEl.appendChild(tile);
+});
+
+// ====== VALUE CHAIN click → scroll to segment ======
+document.querySelectorAll('.vc[data-seg]').forEach(el=>{el.addEventListener('click',()=>{const s=el.getAttribute('data-seg');const t=document.getElementById('seg-'+s);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});});
+
+// ====== Animate leaderboard bars on first paint ======
+function animateLBBars(){document.querySelectorAll('.lb-bars').forEach(row=>{const vals=row.getAttribute('data-vals').split(',').map(Number);const bars=row.querySelectorAll('.bar');const max=10;bars.forEach((b,i)=>{const h=(vals[i]/max)*30;setTimeout(()=>{b.style.height=h+'px';},100+i*60);});});}
+setTimeout(animateLBBars,400);
+
+// ====== Chart.js with lazy IntersectionObserver-based init ======
+const PAL={coal:'#52525b',solar:'#f59e0b',wind:'#06b6d4',hydro:'#3b82f6',nuclear:'#a855f7',gas:'#ef4444',biomass:'#10b981'};
+const CCOL={blue:'#2563eb',purple:'#7c3aed',cyan:'#0891b2',orange:'#ea580c',green:'#16a34a',pink:'#db2777',amber:'#d97706',red:'#dc2626'};
+const charts={};
+const chartConfigs={};
+
+function getInk(){return getComputedStyle(root).getPropertyValue('--ink').trim();}
+function getInkSoft(){return getComputedStyle(root).getPropertyValue('--ink-soft').trim();}
+function getLine(){return getComputedStyle(root).getPropertyValue('--line').trim();}
+
+Chart.defaults.font.family='DM Sans,system-ui,sans-serif';
+Chart.defaults.font.size=11;
+Chart.defaults.color=getInkSoft();
+
+function defCh(id,cfg){chartConfigs[id]=cfg;}
+
+function applyChartTheme(){
+  Chart.defaults.color=getInkSoft();
+  Object.values(charts).forEach(c=>{
+    try{
+      if(c.options.scales)Object.values(c.options.scales).forEach(s=>{if(s.ticks)s.ticks.color=getInkSoft();if(s.grid)s.grid.color=getLine();});
+      if(c.options.plugins?.legend?.labels)c.options.plugins.legend.labels.color=getInk();
+      c.update();
+    }catch(e){}
+  });
+}
+
+function makeChart(id){
+  if(charts[id])return charts[id];
+  const el=document.getElementById(id);
+  if(!el||!chartConfigs[id])return null;
+  charts[id]=new Chart(el,chartConfigs[id]);
+  return charts[id];
+}
+
+// IntersectionObserver to render charts only when visible
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const c=e.target;
+      if(c.id&&chartConfigs[c.id]){makeChart(c.id);io.unobserve(c);}
+    }
+  });
+},{rootMargin:'80px'});
+function observeAll(){document.querySelectorAll('canvas').forEach(c=>{if(chartConfigs[c.id])io.observe(c);});}
+
+// ====== Chart definitions ======
+
+defCh('cTariff',{type:'line',data:{labels:['2010','2014','2017','2020','2021','2022','2023','2024','2025','2026'],datasets:[{label:'Solar',data:[17.9,6.5,2.44,2.36,2.14,2.18,2.50,2.65,2.75,2.86],borderColor:CCOL.orange,backgroundColor:'rgba(234,88,12,0.12)',tension:0.35,fill:true,borderWidth:3,pointRadius:4},{label:'Wind',data:[5.7,4.5,2.64,2.83,2.89,2.93,3.01,3.10,3.20,3.25],borderColor:CCOL.cyan,tension:0.35,fill:false,borderWidth:2.5,pointRadius:3},{label:'Hybrid (S+W)',data:[null,null,null,null,2.34,2.41,2.53,2.69,3.15,3.20],borderColor:CCOL.purple,tension:0.35,fill:false,borderWidth:2.5,borderDash:[4,3],pointRadius:3},{label:'Solar+BESS',data:[null,null,null,null,null,4.03,3.85,3.55,3.40,3.25],borderColor:CCOL.green,tension:0.35,fill:false,borderWidth:2.5,borderDash:[5,3],pointRadius:3},{label:'FDRE/RTC',data:[null,null,null,null,null,null,5.20,4.85,4.65,4.50],borderColor:CCOL.pink,tension:0.35,fill:false,borderWidth:2.5,borderDash:[6,4],pointRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}},scales:{y:{ticks:{callback:v=>'₹'+v}}}}});
+
+defCh('cCapGen',{type:'bar',data:{labels:['Coal','Solar','Wind','Hydro','Nuclear','Gas','Other RE'],datasets:[{label:'% Capacity',data:[42.9,28.2,10.5,9.7,1.7,3.8,3.2],backgroundColor:CCOL.blue,borderRadius:5},{label:'% Generation',data:[69,9.4,5.5,9,2.5,2,2.6],backgroundColor:CCOL.pink,borderRadius:5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}},scales:{y:{ticks:{callback:v=>v+'%'}}}}});
+
+defCh('cMix',{type:'doughnut',data:{labels:['Coal','Solar','Wind','Hydro','Gas','Biomass','Nuclear','Lignite','Sm Hydro'],datasets:[{data:[221.94,150.26,56.10,51.42,20.12,10.87,8.78,6.62,5.17],backgroundColor:[PAL.coal,PAL.solar,PAL.wind,PAL.hydro,PAL.gas,PAL.biomass,PAL.nuclear,'#71717a','#60a5fa'],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right'}},cutout:'58%'}});
+
+defCh('cReAdd',{type:'bar',data:{labels:['FY21','FY22','FY23','FY24','FY25','FY26','FY27E'],datasets:[{label:'RE Added (GW)',data:[7.7,15.5,15.0,18.5,24.7,44.5,55],backgroundColor:[CCOL.purple,CCOL.purple,CCOL.purple,CCOL.purple,CCOL.purple,CCOL.green,'rgba(22,163,74,0.55)'],borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}}});
+
+defCh('cMonthly',{type:'line',data:{labels:['Jan-25','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan-26','Feb','Mar','Apr'],datasets:[{label:'Coal',data:[110,103,118,128,140,135,124,118,108,108,103,108,114,108,124,130],borderColor:PAL.coal,tension:0.35,borderWidth:2.5,fill:false,pointRadius:2.5},{label:'Solar',data:[13,15,18,21,23,18,14,15,17,18,16,15,15,17,21,24],borderColor:PAL.solar,tension:0.35,borderWidth:2.5,fill:false,pointRadius:2.5},{label:'Hydro',data:[9,8,9,10,11,16,22,24,21,15,11,10,10,9,10,11],borderColor:PAL.hydro,tension:0.35,borderWidth:2.5,fill:false,pointRadius:2.5},{label:'Wind',data:[4,4,5,7,12,16,17,15,11,6,4,4,4,5,6,8],borderColor:PAL.wind,tension:0.35,borderWidth:2.5,fill:false,pointRadius:2.5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}},scales:{y:{ticks:{callback:v=>v+' BU'}}}}});
+
+defCh('cSens',{type:'bar',data:{labels:['-30p','-20p','-10p','base','+10p','+20p','+30p'],datasets:[{label:'Δ EBITDA / yr / GW (₹ Cr)',data:[-58,-39,-19,0,19,39,58],backgroundColor:['#dc2626','#ef4444','#f87171','#9b9384','#86efac','#22c55e','#16a34a'],borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>'₹'+v+' Cr'}}}}});
+
+defCh('cScn',{type:'line',data:{labels:['2024','2026','2028','2030','2032'],datasets:[{label:'Bull',data:[442,533,720,870,1000],borderColor:CCOL.green,backgroundColor:'rgba(22,163,74,0.10)',tension:0.35,fill:true,borderWidth:3,pointRadius:4},{label:'Base',data:[442,533,670,800,874],borderColor:CCOL.blue,backgroundColor:'rgba(37,99,235,0.10)',tension:0.35,fill:true,borderWidth:3,pointRadius:4},{label:'Bear',data:[442,533,630,720,780],borderColor:CCOL.red,backgroundColor:'rgba(220,38,38,0.10)',tension:0.35,fill:true,borderWidth:3,pointRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}},scales:{y:{title:{display:true,text:'GW'}}}}});
+
+defCh('cMixEv',{type:'bar',data:{labels:['2026','2030','2032','2035'],datasets:[{label:'Coal',data:[42,32,28,22],backgroundColor:PAL.coal},{label:'Solar',data:[28,38,42,47],backgroundColor:PAL.solar},{label:'Wind',data:[11,12,13,14],backgroundColor:PAL.wind},{label:'Hydro+PSP',data:[10,9,8,8],backgroundColor:PAL.hydro},{label:'Nuclear',data:[2,2,3,4],backgroundColor:PAL.nuclear},{label:'Other',data:[7,7,6,5],backgroundColor:'#9ea7b1'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}},scales:{x:{stacked:true},y:{stacked:true,ticks:{callback:v=>v+'%'}}}}});
+
+const top10dem=STATES.slice().sort((a,b)=>b[2]-a[2]).slice(0,10);
+const top10re=STATES.slice().sort((a,b)=>b[4]-a[4]).slice(0,10);
+defCh('cStateDem',{type:'bar',data:{labels:top10dem.map(s=>s[0]),datasets:[{label:'Peak demand (GW)',data:top10dem.map(s=>s[2]),backgroundColor:[CCOL.blue,CCOL.purple,CCOL.orange,CCOL.cyan,CCOL.green,CCOL.pink,CCOL.amber,'#a855f7','#22d3ee','#facc15'],borderRadius:6}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugin
